@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noor</string>
+    <string name="widget_description">Today\'s Hijri and Gregorian dates, next prayer time, and upcoming Islamic event</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_home">Home</string>
+    <string name="nav_quran">Quran</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="next_prayer_label">Next Prayer</string>
+    <string name="current_prayer_badge">Current</string>
+    <string name="time_remaining_label">Time Remaining</string>
+    <string name="todays_prayers_title">Today\'s Prayer Times</string>
+    <string name="see_all_times">Full Schedule</string>
+
+    <!-- Extra & Forbidden Times -->
+    <string name="prayer_times_title">Prayer Times</string>
+    <string name="sunnah_extra_times_title">Sunnah &amp; Extra Times</string>
+    <string name="ishraq_label">Ishraq</string>
+    <string name="chasht_label">Chasht (Duha)</string>
+    <string name="zawal_label">Zawal (Solar Noon)</string>
+    <string name="tahajjud_label">Tahajjud (Last Third of Night)</string>
+    <string name="forbidden_times_title">Forbidden (Makruh) Times</string>
+    <string name="makruh_sunrise">After Sunrise</string>
+    <string name="makruh_zawal">Solar Zenith (Zawal)</string>
+    <string name="makruh_sunset">Just Before Sunset</string>
+    <string name="ramadan_fasting_title">Sehri &amp; Iftar</string>
+    <string name="sehri_end_label">Sehri Ends</string>
+    <string name="iftar_time_label">Iftar Time</string>
+    <string name="sehri_countdown">Sehri Left</string>
+    <string name="iftar_countdown">Iftar Left</string>
+    <string name="qibla_bearing_label">Qibla Direction</string>
+    <string name="kaaba_distance_label">Distance to Kaaba</string>
+    <string name="km_unit">km</string>
+
+    <!-- Home Quick Access -->
+    <string name="now_prefix">Now :</string>
+    <string name="next_prefix">Next :</string>
+    <string name="start_time_note">(Start time)</string>
+    <string name="suhur_short">Suhur:</string>
+    <string name="iftar_short">Iftar:</string>
+    <string name="gauge_time_top">Time</string>
+    <string name="gauge_left_bottom">Left</string>
+    <string name="quick_access_title">Quick Access</string>
+    <string name="tile_prayer_time">Prayer Time</string>
+    <string name="tile_quran">Al-Quran</string>
+    <string name="tile_duas">Dua</string>
+    <string name="tile_mirath">Mirath</string>
+    <string name="tile_qibla">Qibla</string>
+    <string name="tile_tasbih">Tasbih</string>
+    <string name="tile_zakat">Zakat</string>
+    <string name="tile_hijri">Hijri</string>
+    <string name="continue_reading_title">Continue Reading</string>
+    <string name="ayah_short">Ayah</string>
+    <string name="juz_short">Juz</string>
+    <string name="start_reading_hint">Start reading Al-Quran</string>
+
+    <!-- Notifications & Channels -->
+    <string name="channel_adhan_makkah">Adhan (Makkah)</string>
+    <string name="channel_adhan_madinah">Adhan (Madinah)</string>
+    <string name="channel_adhan_soft">Adhan (Soft Chime)</string>
+    <string name="channel_adhan_system">System Notification</string>
+    <string name="channel_prayer_silent">Silent Prayer Reminder</string>
+    <string name="channel_silent_mode_reminder">Silent Mode Reminder</string>
+    <string name="channel_event_reminder">Islamic Event Reminder</string>
+    <string name="notif_sunrise_body">Sunrise has begun. Fajr time has ended.</string>
+    <string name="notif_prayer_body">It is now time for %1$s prayer.</string>
+    <string name="silent_mode_reminder_title">Mosque Etiquette</string>
+    <string name="silent_mode_reminder_body">Please set your phone to silent or vibrate during prayer.</string>
+    <string name="islamic_event_notification_title">Islamic Event</string>
+    <string name="islamic_event_notification_body">Today marks a special Islamic day.</string>
+
+    <!-- Quran -->
+    <string name="quran_title">Al-Quran al-Kareem</string>
+    <string name="tab_surahs">Surahs</string>
+    <string name="tab_juz">Juz (30)</string>
+    <string name="tab_bookmarks">Bookmarks</string>
+    <string name="search_quran_hint">Search Ayah or Surah (Arabic, Bangla, English)...</string>
+    <string name="search_results_title">Search Results</string>
+    <string name="no_search_results">No matching verses found. Try another keyword.</string>
+    <string name="no_bookmarks_title">No Bookmarks Yet</string>
+    <string name="no_bookmarks_desc">Tap the bookmark icon on any Ayah while reading to save it here.</string>
+    <string name="revelation_meccan">Meccan</string>
+    <string name="revelation_medinan">Medinan</string>
+    <string name="verses_count">%1$s Ayahs</string>
+    <string name="go_to_ayah">Go to Ayah</string>
+    <string name="ayah_number_hint">Ayah number</string>
+    <string name="go_action">Go</string>
+    <string name="toggle_translation">Translation</string>
+    <string name="toggle_tafsir">Tafsir (Al-Muyassar)</string>
+    <string name="night_reading_mode">Night Reading</string>
+    <string name="copy_ayah">Copy</string>
+    <string name="share_ayah">Share</string>
+    <string name="ayah_copied_msg">Ayah copied to clipboard</string>
+    <string name="play_recitation">Play Recitation</string>
+    <string name="pause_recitation">Pause</string>
+    <string name="download_surah_audio">Download Offline</string>
+    <string name="downloaded_badge">Offline Ready</string>
+    <string name="downloading_label">Downloading...</string>
+    <string name="delete_audio">Delete Audio</string>
+    <string name="bismillah_arabic">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</string>
+    <string name="sajda_badge">Sajdah</string>
+    <string name="font_settings_title">Font &amp; Reading Settings</string>
+    <string name="arabic_font_size">Arabic Font Size</string>
+    <string name="translation_font_size">Translation Font Size</string>
+    <string name="reciter_label">Select Reciter</string>
+
+    <!-- Calendar -->
+    <string name="calendar_title">Islamic Calendar</string>
+    <string name="calendar_mode_hijri">Hijri Month</string>
+    <string name="calendar_mode_gregorian">Gregorian Month</string>
+    <string name="hijri_offset_label">Moon-Sighting Offset</string>
+    <string name="upcoming_events_title">Upcoming Islamic Events</string>
+    <string name="days_left">%1$s days left</string>
+    <string name="today_badge">Today</string>
+    <string name="set_reminder">Remind Me</string>
+    <string name="reminder_scheduled">Event reminder scheduled</string>
+    <string name="weekday_sun">Sun</string>
+    <string name="weekday_mon">Mon</string>
+    <string name="weekday_tue">Tue</string>
+    <string name="weekday_wed">Wed</string>
+    <string name="weekday_thu">Thu</string>
+    <string name="weekday_fri">Fri</string>
+    <string name="weekday_sat">Sat</string>
+
+    <!-- Tools Hub & Individual Tools -->
+    <string name="tools_title">Islamic Tools</string>
+    <string name="tool_prayer_times">Full Prayer Schedule</string>
+    <string name="tool_prayer_times_desc">Ishraq, Chasht, Tahajjud &amp; Makruh times</string>
+    <string name="tool_qibla">Qibla Compass</string>
+    <string name="tool_qibla_desc">Direction &amp; distance to Kaaba</string>
+    <string name="tool_tasbih">Digital Tasbih</string>
+    <string name="tool_tasbih_desc">Target count, haptics &amp; history</string>
+    <string name="tool_zakat">Zakat Calculator</string>
+    <string name="tool_zakat_desc">Cash, gold, silver &amp; business assets</string>
+    <string name="tool_mirath">Mirath (Inheritance)</string>
+    <string name="tool_mirath_desc">Standard Islamic Faraid shares</string>
+    <string name="tool_fitrah">Fitrah Calculator</string>
+    <string name="tool_fitrah_desc">Sadaqatul Fitr per family member</string>
+    <string name="tool_duas">Duas &amp; Adhkar</string>
+    <string name="tool_duas_desc">Morning, evening, prayer &amp; sleep duas</string>
+    <string name="tool_tracker">Prayer Tracker</string>
+    <string name="tool_tracker_desc">Daily 5 prayers &amp; weekly overview</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Qibla Compass</string>
+    <string name="qibla_aligned">Aligned toward Qibla</string>
+    <string name="qibla_turn_right">Turn slightly right</string>
+    <string name="qibla_turn_left">Turn slightly left</string>
+    <string name="qibla_calibration_hint">Hold your phone flat and move it in a figure-8 motion away from magnetic interference for accurate calibration.</string>
+    <string name="qibla_sensor_missing">This device lacks a magnetometer compass sensor. You can still orient manually using the exact Qibla bearing shown above.</string>
+    <string name="qibla_low_accuracy">Compass accuracy is low — please calibrate in a figure-8 motion.</string>
+
+    <!-- Tasbih -->
+    <string name="tasbih_title">Digital Tasbih</string>
+    <string name="tasbih_tap_hint">Tap anywhere to count</string>
+    <string name="tasbih_target">Target</string>
+    <string name="tasbih_reset">Save &amp; Reset</string>
+    <string name="tasbih_history_title">Recent Sessions</string>
+    <string name="tasbih_no_history">No tasbih sessions saved yet.</string>
+    <string name="dhikr_subhanallah">SubhanAllah</string>
+    <string name="dhikr_alhamdulillah">Alhamdulillah</string>
+    <string name="dhikr_allahuakbar">Allahu Akbar</string>
+    <string name="dhikr_astaghfirullah">Astaghfirullah</string>
+    <string name="dhikr_lailaha">La ilaha illAllah</string>
+
+    <!-- Zakat -->
+    <string name="zakat_title">Zakat Calculator</string>
+    <string name="zakat_nisab_basis">Nisab Standard</string>
+    <string name="nisab_silver">Silver (612.36 g / 52.5 Tola)</string>
+    <string name="nisab_gold">Gold (87.48 g / 7.5 Tola)</string>
+    <string name="zakat_gold_price">Gold Price per Gram</string>
+    <string name="zakat_silver_price">Silver Price per Gram</string>
+    <string name="zakat_cash">Cash &amp; Bank Balances</string>
+    <string name="zakat_gold_grams">Gold Owned (grams)</string>
+    <string name="zakat_silver_grams">Silver Owned (grams)</string>
+    <string name="zakat_investments">Investments &amp; Shares</string>
+    <string name="zakat_business">Business Inventory</string>
+    <string name="zakat_receivables">Receivables Owed to You</string>
+    <string name="zakat_liabilities">Short-Term Liabilities / Debts</string>
+    <string name="zakat_result_title">Zakat Summary</string>
+    <string name="zakat_total_assets">Total Assets</string>
+    <string name="zakat_net_wealth">Net Zakatable Wealth</string>
+    <string name="zakat_nisab_threshold">Nisab Threshold</string>
+    <string name="zakat_payable">Zakat Payable (2.5%)</string>
+    <string name="zakat_eligible_yes">Zakat is Obligatory</string>
+    <string name="zakat_eligible_no">Below Nisab Threshold</string>
+    <string name="share_summary">Share Summary</string>
+
+    <!-- Mirath -->
+    <string name="mirath_title">Mirath (Inheritance) Calculator</string>
+    <string name="mirath_disclaimer">Disclaimer: This calculator provides an educational estimate based on standard Islamic Faraid rules. Always consult a qualified Islamic scholar or Mufti before executing an estate distribution.</string>
+    <string name="mirath_gross_estate">Gross Estate Value</string>
+    <string name="mirath_funeral">Funeral Expenses</string>
+    <string name="mirath_debts">Outstanding Debts</string>
+    <string name="mirath_wasiyyah">Wasiyyah / Bequest (max 1/3)</string>
+    <string name="mirath_deceased_gender">Deceased</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="mirath_has_spouse">Surviving Spouse</string>
+    <string name="mirath_wife_count">Number of Wives</string>
+    <string name="mirath_father_alive">Father Alive</string>
+    <string name="mirath_mother_alive">Mother Alive</string>
+    <string name="mirath_sons">Sons</string>
+    <string name="mirath_daughters">Daughters</string>
+    <string name="mirath_brothers">Full Brothers</string>
+    <string name="mirath_sisters">Full Sisters</string>
+    <string name="mirath_net_estate">Net Distributable Estate</string>
+    <string name="mirath_wasiyyah_capped">Wasiyyah was capped at 1/3 of net-after-debt estate per Islamic law.</string>
+    <string name="mirath_awl_note">Awl (proportional reduction) applied.</string>
+    <string name="mirath_radd_note">Radd (proportional return) applied.</string>
+    <string name="mirath_baitul_mal">Remainder (Extended Kin / Baitul Mal): %1$s</string>
+    <string name="heir_husband">Husband</string>
+    <string name="heir_wife">Wife</string>
+    <string name="heir_father">Father</string>
+    <string name="heir_mother">Mother</string>
+    <string name="heir_son">Son</string>
+    <string name="heir_daughter">Daughter</string>
+    <string name="heir_full_brother">Full Brother</string>
+    <string name="heir_full_sister">Full Sister</string>
+    <string name="note_blocked">Blocked (Mahjub) by son or father</string>
+    <string name="note_umariyyatan">Umariyyatan case (1/3 of remainder)</string>
+
+    <!-- Fitrah -->
+    <string name="fitrah_title">Fitrah Calculator</string>
+    <string name="fitrah_family_members">Family Members</string>
+    <string name="fitrah_staple_type">Staple Reference</string>
+    <string name="staple_wheat">Wheat / Flour (1.65 kg)</string>
+    <string name="staple_barley">Barley (3.30 kg)</string>
+    <string name="staple_dates">Dates (3.30 kg)</string>
+    <string name="staple_raisins">Raisins (3.30 kg)</string>
+    <string name="staple_custom">Custom Per-Person Amount</string>
+    <string name="fitrah_unit_price">Price per kg (or Per-Person Rate)</string>
+    <string name="fitrah_per_person">Per Person</string>
+    <string name="fitrah_total">Total Sadaqatul Fitr</string>
+
+    <!-- Duas & Tracker -->
+    <string name="duas_title">Authentic Duas &amp; Adhkar</string>
+    <string name="dua_cat_all">All</string>
+    <string name="dua_cat_morning">Morning</string>
+    <string name="dua_cat_evening">Evening</string>
+    <string name="dua_cat_after_prayer">After Salah</string>
+    <string name="dua_cat_sleep">Sleep</string>
+    <string name="dua_cat_daily">Daily</string>
+    <string name="dua_cat_istighfar">Istighfar</string>
+    <string name="dua_repeat_badge">%1$sx</string>
+    <string name="dua_reference_prefix">Reference:</string>
+    <string name="tracker_title">Prayer Tracker</string>
+    <string name="tracker_today_progress">Today\'s Prayers</string>
+    <string name="tracker_weekly_overview">Last 7 Days Overview</string>
+    <string name="tracker_completed_of">%1$s / %2$s Completed</string>
+
+    <!-- Settings & Permissions & About -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_general">General &amp; Appearance</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_bangla">বাংলা</string>
+    <string name="lang_english">English</string>
+    <string name="settings_bangla_digits">Use Bangla Digits (১২৩)</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_section_location">Location &amp; Calculation</string>
+    <string name="settings_refresh_gps">Update Location</string>
+    <string name="settings_select_city">Choose City Manually</string>
+    <string name="settings_search_city_hint">Search city (e.g., Dhaka, Makkah, London)...</string>
+    <string name="settings_calc_method">Calculation Method</string>
+    <string name="method_karachi">Karachi (University of Islamic Sciences)</string>
+    <string name="method_mwl">Muslim World League (MWL)</string>
+    <string name="method_umm_al_qura">Umm al-Qura (Makkah)</string>
+    <string name="method_egyptian">Egyptian General Authority</string>
+    <string name="method_isna">ISNA (North America)</string>
+    <string name="method_singapore">Singapore (MUIS)</string>
+    <string name="method_kuwait">Kuwait</string>
+    <string name="method_qatar">Qatar</string>
+    <string name="settings_asr_method">Asr Juristic Method</string>
+    <string name="asr_hanafi">Hanafi</string>
+    <string name="asr_shafi">Shafi\'i / Standard</string>
+    <string name="settings_minute_adjustments">Minute Adjustments (+/-)</string>
+    <string name="settings_section_notifications">Adhan &amp; Notifications</string>
+    <string name="notif_mode_adhan">Adhan</string>
+    <string name="notif_mode_silent">Silent</string>
+    <string name="notif_mode_off">Off</string>
+    <string name="settings_adhan_sound">Adhan Sound</string>
+    <string name="sound_makkah">Makkah Tone</string>
+    <string name="sound_madinah">Madinah Tone</string>
+    <string name="sound_soft">Soft Chime</string>
+    <string name="sound_system">System Default</string>
+    <string name="settings_silent_reminder">Silent Mode Reminder During Prayer</string>
+    <string name="settings_exact_alarm_hint">Exact alarm permission ensures reliable Adhan timing</string>
+    <string name="settings_grant_exact_alarm">Allow</string>
+    <string name="settings_battery_guidance">For uninterrupted background Adhan delivery, you may exempt Noor from battery optimization.</string>
+    <string name="settings_battery_action">Battery Settings</string>
+    <string name="settings_section_backup">Backup &amp; Restore (Local)</string>
+    <string name="settings_export_backup">Save Local Backup</string>
+    <string name="settings_import_backup">Restore From Backup</string>
+    <string name="backup_success">Backup saved successfully</string>
+    <string name="restore_success">Data restored successfully</string>
+    <string name="restore_failed">Invalid backup file</string>
+    <string name="settings_about">About &amp; Data Sources</string>
+
+    <!-- Permission Rationale -->
+    <string name="perm_location_title">Location Access</string>
+    <string name="perm_location_rationale">Noor uses your approximate location strictly on-device to calculate accurate offline prayer times and Qibla direction. Nothing leaves your device.</string>
+    <string name="perm_notif_title">Notification Access</string>
+    <string name="perm_notif_rationale">Allow notifications so Noor can alert you at each prayer time and remind you of special Islamic events.</string>
+    <string name="allow_action">Allow</string>
+    <string name="manual_city_action">Select City</string>
+    <string name="close_action">Close</string>
+
+    <!-- About Screen -->
+    <string name="about_title">About Noor</string>
+    <string name="about_privacy_title">100% Offline &amp; Private</string>
+    <string name="about_privacy_desc">Noor contains zero ads, zero analytics, and zero logins. Prayer times, Al-Quran, Hijri calendar, Qibla, calculators, and Duas work completely offline. Internet is only used if you choose to download Surah audio recitations.</string>
+    <string name="about_sources_title">Verified Sources &amp; Credits</string>
+    <string name="about_source_quran">• Quran Uthmani Script: Tanzil / King Fahd Complex (AlQuran Cloud verified).\n• Bangla Translation: Maulana Muhiuddin Khan.\n• English Translation: Sahih International.\n• Concise Tafsir: Tafsir al-Muyassar.\n• Duas &amp; Adhkar: Verified from Hisn al-Muslim, Sahih al-Bukhari, Sahih Muslim, Abu Dawud, and At-Tirmidhi.\n• Prayer &amp; Qibla Engine: Batoul Apps Adhan astronomical library.</string>
+</resources>

@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noor</string>
+    <string name="widget_description">আজকের হিজরি ও গ্রেগরিয়ান তারিখ, পরবর্তী নামাজের সময় এবং আসন্ন ইসলামিক দিবস</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_quran">কুরআন</string>
+    <string name="nav_calendar">ক্যালেন্ডার</string>
+    <string name="nav_tools">টুলস</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">ফজর</string>
+    <string name="prayer_sunrise">সূর্যোদয়</string>
+    <string name="prayer_dhuhr">যোহর</string>
+    <string name="prayer_asr">আসর</string>
+    <string name="prayer_maghrib">মাগরিব</string>
+    <string name="prayer_isha">ইশা</string>
+    <string name="next_prayer_label">পরবর্তী ওয়াক্ত</string>
+    <string name="current_prayer_badge">চলমান</string>
+    <string name="time_remaining_label">বাকি সময়</string>
+    <string name="todays_prayers_title">আজকের নামাজের সময়সূচি</string>
+    <string name="see_all_times">বিস্তারিত সময়সূচি</string>
+
+    <!-- Extra & Forbidden Times -->
+    <string name="prayer_times_title">নামাজের সময়সূচি</string>
+    <string name="sunnah_extra_times_title">নফল ও সুন্নাহ সময়</string>
+    <string name="ishraq_label">ইশরাক</string>
+    <string name="chasht_label">চাশত (দুহা)</string>
+    <string name="zawal_label">যাওয়াল (দ্বিপ্রহর)</string>
+    <string name="tahajjud_label">তাহাজ্জুদ (রাতের শেষ তৃতীয়াংশ)</string>
+    <string name="forbidden_times_title">নামাজের নিষিদ্ধ (মাকরুহ) সময়</string>
+    <string name="makruh_sunrise">সূর্যোদয়ের পর</string>
+    <string name="makruh_zawal">ঠিক দ্বিপ্রহর (যাওয়াল)</string>
+    <string name="makruh_sunset">সূর্যাস্তের পূর্ব মুহূর্ত</string>
+    <string name="ramadan_fasting_title">সাহরি ও ইফতার</string>
+    <string name="sehri_end_label">সাহরির শেষ সময়</string>
+    <string name="iftar_time_label">ইফতারের সময়</string>
+    <string name="sehri_countdown">সাহরি বাকি</string>
+    <string name="iftar_countdown">ইফতার বাকি</string>
+    <string name="qibla_bearing_label">কিবলার দিক</string>
+    <string name="kaaba_distance_label">কাবা শরীফের দূরত্ব</string>
+    <string name="km_unit">কি.মি.</string>
+
+    <!-- Home Quick Access -->
+    <string name="now_prefix">এখন :</string>
+    <string name="next_prefix">পরবর্তী :</string>
+    <string name="start_time_note">(শুরুর সময়)</string>
+    <string name="suhur_short">সাহরি:</string>
+    <string name="iftar_short">ইফতার:</string>
+    <string name="gauge_time_top">সময়</string>
+    <string name="gauge_left_bottom">বাকি</string>
+    <string name="quick_access_title">দ্রুত প্রবেশ</string>
+    <string name="tile_prayer_time">নামাজ</string>
+    <string name="tile_quran">আল-কুরআন</string>
+    <string name="tile_duas">দোয়া</string>
+    <string name="tile_mirath">মিরাস</string>
+    <string name="tile_qibla">কিবলা</string>
+    <string name="tile_tasbih">তাসবিহ</string>
+    <string name="tile_zakat">যাকাত</string>
+    <string name="tile_hijri">হিজরি</string>
+    <string name="continue_reading_title">সর্বশেষ পাঠ থেকে পড়ুন</string>
+    <string name="ayah_short">আয়াত</string>
+    <string name="juz_short">পারা</string>
+    <string name="start_reading_hint">পড়া শুরু করুন</string>
+
+    <!-- Notifications & Channels -->
+    <string name="channel_adhan_makkah">আযান (মক্কা)</string>
+    <string name="channel_adhan_madinah">আযান (মদিনা)</string>
+    <string name="channel_adhan_soft">আযান (মৃদু ধ্বনি)</string>
+    <string name="channel_adhan_system">সিস্টেম নোটিফিকেশন</string>
+    <string name="channel_prayer_silent">নীরব নামাজের রিমাইন্ডার</string>
+    <string name="channel_silent_mode_reminder">ফোন সাইলেন্ট করার রিমাইন্ডার</string>
+    <string name="channel_event_reminder">ইসলামিক দিবস রিমাইন্ডার</string>
+    <string name="notif_sunrise_body">সূর্যোদয় হয়েছে। ফজরের ওয়াক্ত শেষ।</string>
+    <string name="notif_prayer_body">%1$s-এর ওয়াক্ত শুরু হয়েছে।</string>
+    <string name="silent_mode_reminder_title">মসজিদে নীরবতা</string>
+    <string name="silent_mode_reminder_body">নামাজের জন্য আপনার ফোনটি সাইলেন্ট বা ভাইব্রেট মোডে রাখুন।</string>
+    <string name="islamic_event_notification_title">ইসলামিক দিবস</string>
+    <string name="islamic_event_notification_body">আজ একটি তাৎপর্যপূর্ণ ইসলামিক দিন।</string>
+
+    <!-- Quran -->
+    <string name="quran_title">আল-কুরআনুল কারীম</string>
+    <string name="tab_surahs">সূরা সমূহ</string>
+    <string name="tab_juz">পারা (জুয)</string>
+    <string name="tab_bookmarks">বুকমার্ক</string>
+    <string name="search_quran_hint">আয়াত বা সূরা খুঁজুন (আরবি, বাংলা, ইংরেজি)...</string>
+    <string name="search_results_title">অনুসন্ধানের ফলাফল</string>
+    <string name="no_search_results">কোন আয়াত পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</string>
+    <string name="no_bookmarks_title">কোন বুকমার্ক নেই</string>
+    <string name="no_bookmarks_desc">পড়ার সময় যেকোনো আয়াতে বুকমার্ক আইকনে ট্যাপ করে সংরক্ষণ করুন।</string>
+    <string name="revelation_meccan">মাক্কী</string>
+    <string name="revelation_medinan">মাদানী</string>
+    <string name="verses_count">%1$s আয়াত</string>
+    <string name="go_to_ayah">আয়াতে যান</string>
+    <string name="ayah_number_hint">আয়াত নম্বর</string>
+    <string name="go_action">যান</string>
+    <string name="toggle_translation">অনুবাদ</string>
+    <string name="toggle_tafsir">তাফসীর (মুয়াসসার)</string>
+    <string name="night_reading_mode">রাতের পাঠ মোড</string>
+    <string name="copy_ayah">কপি</string>
+    <string name="share_ayah">শেয়ার</string>
+    <string name="ayah_copied_msg">আয়াত কপি করা হয়েছে</string>
+    <string name="play_recitation">তিলাওয়াত শুনুন</string>
+    <string name="pause_recitation">বিরতি</string>
+    <string name="download_surah_audio">অফলাইন ডাউনলোড</string>
+    <string name="downloaded_badge">অফলাইন সংরক্ষিত</string>
+    <string name="downloading_label">ডাউনলোড হচ্ছে...</string>
+    <string name="delete_audio">অডিও মুছুন</string>
+    <string name="bismillah_arabic">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</string>
+    <string name="sajda_badge">সিজদাহ</string>
+    <string name="font_settings_title">ফন্ট ও পাঠ সেটিংস</string>
+    <string name="arabic_font_size">আরবি ফন্ট সাইজ</string>
+    <string name="translation_font_size">অনুবাদ ফন্ট সাইজ</string>
+    <string name="reciter_label">ক্বারী নির্বাচন</string>
+
+    <!-- Calendar -->
+    <string name="calendar_title">ইসলামিক ক্যালেন্ডার</string>
+    <string name="calendar_mode_hijri">হিজরি মাস</string>
+    <string name="calendar_mode_gregorian">গ্রেগরিয়ান মাস</string>
+    <string name="hijri_offset_label">চাঁদ দেখার সমন্বয়</string>
+    <string name="upcoming_events_title">আসন্ন ইসলামিক দিবস</string>
+    <string name="days_left">%1$s দিন বাকি</string>
+    <string name="today_badge">আজ</string>
+    <string name="set_reminder">রিমাইন্ডার দিন</string>
+    <string name="reminder_scheduled">ইভেন্ট রিমাইন্ডার সেট করা হয়েছে</string>
+    <string name="weekday_sun">রবি</string>
+    <string name="weekday_mon">সোম</string>
+    <string name="weekday_tue">মঙ্গল</string>
+    <string name="weekday_wed">বুধ</string>
+    <string name="weekday_thu">বৃহ</string>
+    <string name="weekday_fri">শুক্র</string>
+    <string name="weekday_sat">শনি</string>
+
+    <!-- Tools Hub & Individual Tools -->
+    <string name="tools_title">ইসলামিক টুলস</string>
+    <string name="tool_prayer_times">নামাজের পূর্ণ সময়সূচি</string>
+    <string name="tool_prayer_times_desc">ইশরাক, চাশত, তাহাজ্জুদ ও নিষিদ্ধ সময়</string>
+    <string name="tool_qibla">কিবলা কম্পাস</string>
+    <string name="tool_qibla_desc">কাবা শরীফের দিক ও দূরত্ব</string>
+    <string name="tool_tasbih">ডিজিটাল তাসবিহ</string>
+    <string name="tool_tasbih_desc">টার্গেট, হ্যাপটিক ও হিস্ট্রি</string>
+    <string name="tool_zakat">যাকাত ক্যালকুলেটর</string>
+    <string name="tool_zakat_desc">নগদ, স্বর্ণ, রুপা ও ব্যবসায়িক সম্পদ</string>
+    <string name="tool_mirath">মিরাস (উত্তরাধিকার)</string>
+    <string name="tool_mirath_desc">ইসলামিক ফারায়েজ বণ্টন হিসাব</string>
+    <string name="tool_fitrah">ফিতরা ক্যালকুলেটর</string>
+    <string name="tool_fitrah_desc">সাদাকাতুল ফিতর হিসাব</string>
+    <string name="tool_duas">সহীহ দোয়া ও যিকির</string>
+    <string name="tool_duas_desc">সকাল-সন্ধ্যা, নামাজের পর ও ঘুমের দোয়া</string>
+    <string name="tool_tracker">সালাত ট্র্যাকার</string>
+    <string name="tool_tracker_desc">দৈনিক ৫ ওয়াক্ত ও সাপ্তাহিক অগ্রগতি</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">কিবলা কম্পাস</string>
+    <string name="qibla_aligned">কিবলা বরাবর সঠিক দিকে আছেন</string>
+    <string name="qibla_turn_right">ডান দিকে ঘুরুন</string>
+    <string name="qibla_turn_left">বাম দিকে ঘুরুন</string>
+    <string name="qibla_calibration_hint">সঠিক দিক পেতে ফোনটি সমতল রেখে ∞ (আট) আকারে ঘোরান এবং চৌম্বক বস্তু থেকে দূরে রাখুন।</string>
+    <string name="qibla_sensor_missing">এই ডিভাইসে কম্পাস (ম্যাগনেটোমিটার) সেন্সর নেই। আপনি প্রদত্ত ডিগ্রি অনুযায়ী দিক নির্ণয় করতে পারেন।</string>
+    <string name="qibla_low_accuracy">সেন্সরের নির্ভুলতা কম — দয়া করে ক্যালিব্রেট করুন।</string>
+
+    <!-- Tasbih -->
+    <string name="tasbih_title">ডিজিটাল তাসবিহ</string>
+    <string name="tasbih_tap_hint">গণনা করতে ট্যাপ করুন</string>
+    <string name="tasbih_target">টার্গেট</string>
+    <string name="tasbih_reset">রিসেট ও সংরক্ষণ</string>
+    <string name="tasbih_history_title">পূর্ববর্তী তাসবিহ</string>
+    <string name="tasbih_no_history">এখনও কোন তাসবিহ সংরক্ষিত হয়নি।</string>
+    <string name="dhikr_subhanallah">সুবহানাল্লাহ</string>
+    <string name="dhikr_alhamdulillah">আলহামদুলিল্লাহ</string>
+    <string name="dhikr_allahuakbar">আল্লাহু আকবার</string>
+    <string name="dhikr_astaghfirullah">আস্তাগফিরুল্লাহ</string>
+    <string name="dhikr_lailaha">লা ইলাহা ইল্লাল্লাহ</string>
+
+    <!-- Zakat -->
+    <string name="zakat_title">যাকাত ক্যালকুলেটর</string>
+    <string name="zakat_nisab_basis">নিসাবের ভিত্তি</string>
+    <string name="nisab_silver">রুপা (৬১২.৩৬ গ্রাম / ৫২.৫ তোলা)</string>
+    <string name="nisab_gold">স্বর্ণ (৮৭.৪৮ গ্রাম / ৭.৫ তোলা)</string>
+    <string name="zakat_gold_price">প্রতি গ্রাম স্বর্ণের মূল্য</string>
+    <string name="zakat_silver_price">প্রতি গ্রাম রুপার মূল্য</string>
+    <string name="zakat_cash">নগদ টাকা ও ব্যাংক ব্যালেন্স</string>
+    <string name="zakat_gold_grams">স্বর্ণের পরিমাণ (গ্রাম)</string>
+    <string name="zakat_silver_grams">রুপার পরিমাণ (গ্রাম)</string>
+    <string name="zakat_investments">বিনিয়োগ, শেয়ার ও সঞ্চয়</string>
+    <string name="zakat_business">ব্যবসায়িক পণ্য ও মজুদ</string>
+    <string name="zakat_receivables">পাওনা টাকা (যাকাতযোগ্য)</string>
+    <string name="zakat_liabilities">তাৎক্ষণিক ঋণ ও দেনা (বিয়োগযোগ্য)</string>
+    <string name="zakat_result_title">যাকাতের ফলাফল</string>
+    <string name="zakat_total_assets">মোট সম্পদ</string>
+    <string name="zakat_net_wealth">নিট যাকাতযোগ্য সম্পদ</string>
+    <string name="zakat_nisab_threshold">নিসাব পরিমাণ</string>
+    <string name="zakat_payable">প্রদেয় যাকাত (২.৫%)</string>
+    <string name="zakat_eligible_yes">যাকাত ফরজ হয়েছে</string>
+    <string name="zakat_eligible_no">নিসাব পূর্ণ হয়নি</string>
+    <string name="share_summary">সারাংশ শেয়ার করুন</string>
+
+    <!-- Mirath -->
+    <string name="mirath_title">মিরাস (উত্তরাধিকার) ক্যালকুলেটর</string>
+    <string name="mirath_disclaimer">গুরুত্বপূর্ণ সতর্কতা: এটি প্রমিত ইসলামিক ফারায়েজ নীতিমালা অনুযায়ী একটি প্রাথমিক হিসাব। পারিবারিক জটিল পরিস্থিতি বা চূড়ান্ত সম্পত্তি বণ্টনের আগে অবশ্যই একজন অভিজ্ঞ আলেম বা মুফতির পরামর্শ নিন।</string>
+    <string name="mirath_gross_estate">মোট পরিত্যক্ত সম্পত্তি</string>
+    <string name="mirath_funeral">দাফন-কাফনের খরচ</string>
+    <string name="mirath_debts">মৃত ব্যক্তির ঋণ</string>
+    <string name="mirath_wasiyyah">অসিয়ত (সর্বোচ্চ ১/৩ অংশ)</string>
+    <string name="mirath_deceased_gender">মৃত ব্যক্তি</string>
+    <string name="gender_male">পুরুষ</string>
+    <string name="gender_female">নারী</string>
+    <string name="mirath_has_spouse">জীবিত স্বামী / স্ত্রী আছেন</string>
+    <string name="mirath_wife_count">স্ত্রীর সংখ্যা</string>
+    <string name="mirath_father_alive">পিতা জীবিত</string>
+    <string name="mirath_mother_alive">মাতা জীবিত</string>
+    <string name="mirath_sons">পুত্র সন্তান</string>
+    <string name="mirath_daughters">কন্যা সন্তান</string>
+    <string name="mirath_brothers">সহোদর ভাই</string>
+    <string name="mirath_sisters">সহোদর বোন</string>
+    <string name="mirath_net_estate">বণ্টনযোগ্য নিট সম্পত্তি</string>
+    <string name="mirath_wasiyyah_capped">অসিয়ত শরীয়ত অনুযায়ী এক-তৃতীয়াংশে সীমাবদ্ধ করা হয়েছে।</string>
+    <string name="mirath_awl_note">আওল (সমানুপাতিক হ্রাস) প্রয়োগ করা হয়েছে।</string>
+    <string name="mirath_radd_note">রাদ্দ (অবশিষ্ট অংশ ফেরত) প্রয়োগ করা হয়েছে।</string>
+    <string name="mirath_baitul_mal">অবশিষ্ট অংশ (দূরবর্তী ওয়ারিশ / বাইতুল মাল): %1$s</string>
+    <string name="heir_husband">স্বামী</string>
+    <string name="heir_wife">স্ত্রী</string>
+    <string name="heir_father">পিতা</string>
+    <string name="heir_mother">মাতা</string>
+    <string name="heir_son">পুত্র</string>
+    <string name="heir_daughter">কন্যা</string>
+    <string name="heir_full_brother">সহোদর ভাই</string>
+    <string name="heir_full_sister">সহোদর বোন</string>
+    <string name="note_blocked">সন্তান বা পিতার উপস্থিতিতে মাজহুব (বঞ্চিত)</string>
+    <string name="note_umariyyatan">উমারিয়্যাতান মাসআলা (অবশিষ্টের ১/৩)</string>
+
+    <!-- Fitrah -->
+    <string name="fitrah_title">ফিতরা ক্যালকুলেটর</string>
+    <string name="fitrah_family_members">পরিবারের সদস্য সংখ্যা</string>
+    <string name="fitrah_staple_type">খাদ্যদ্রব্যের ধরন</string>
+    <string name="staple_wheat">গম / আটা (১.৬৫ কেজি)</string>
+    <string name="staple_barley">যব (৩.৩০ কেজি)</string>
+    <string name="staple_dates">খেজুর (৩.৩০ কেজি)</string>
+    <string name="staple_raisins">কিশমিশ (৩.৩০ কেজি)</string>
+    <string name="staple_custom">নির্ধারিত জনপ্রতি হার</string>
+    <string name="fitrah_unit_price">প্রতি কেজি মূল্য (বা জনপ্রতি হার)</string>
+    <string name="fitrah_per_person">জনপ্রতি ফিতরা</string>
+    <string name="fitrah_total">মোট প্রদেয় ফিতরা</string>
+
+    <!-- Duas & Tracker -->
+    <string name="duas_title">সহীহ দোয়া ও যিকির</string>
+    <string name="dua_cat_all">সকল</string>
+    <string name="dua_cat_morning">সকাল</string>
+    <string name="dua_cat_evening">সন্ধ্যা</string>
+    <string name="dua_cat_after_prayer">নামাজের পর</string>
+    <string name="dua_cat_sleep">ঘুম</string>
+    <string name="dua_cat_daily">দৈনন্দিন</string>
+    <string name="dua_cat_istighfar">ইস্তিগফার ও বিপদ</string>
+    <string name="dua_repeat_badge">%1$s বার</string>
+    <string name="dua_reference_prefix">সূত্র:</string>
+    <string name="tracker_title">সালাত ট্র্যাকার</string>
+    <string name="tracker_today_progress">আজকের সালাত</string>
+    <string name="tracker_weekly_overview">গত ৭ দিনের সারসংক্ষেপ</string>
+    <string name="tracker_completed_of">%1$s / %2$s ওয়াক্ত সম্পন্ন</string>
+
+    <!-- Settings & Permissions & About -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_section_general">সাধারণ ও প্রদর্শন</string>
+    <string name="settings_language">ভাষা (Language)</string>
+    <string name="lang_bangla">বাংলা</string>
+    <string name="lang_english">English</string>
+    <string name="settings_bangla_digits">বাংলা সংখ্যা ব্যবহার করুন (১২৩)</string>
+    <string name="settings_theme">থিম</string>
+    <string name="theme_system">সিস্টেম</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_dark">ডার্ক</string>
+    <string name="settings_section_location">অবস্থান ও হিসাব পদ্ধতি</string>
+    <string name="settings_refresh_gps">অবস্থান হালনাগাদ</string>
+    <string name="settings_select_city">শহর নির্বাচন করুন</string>
+    <string name="settings_search_city_hint">শহর খুঁজুন (যেমন: ঢাকা, চট্টগ্রাম, মক্কা)...</string>
+    <string name="settings_calc_method">হিসাব পদ্ধতি</string>
+    <string name="method_karachi">করাচি (University of Islamic Sciences)</string>
+    <string name="method_mwl">মুসলিম ওয়ার্ল্ড লিগ (MWL)</string>
+    <string name="method_umm_al_qura">উম্মুল কুরা (মক্কা)</string>
+    <string name="method_egyptian">মিশরীয় জেনারেল অথরিটি</string>
+    <string name="method_isna">ইসনা (উত্তর আমেরিকা)</string>
+    <string name="method_singapore">সিঙ্গাপুর (MUIS)</string>
+    <string name="method_kuwait">কুয়েত</string>
+    <string name="method_qatar">কাতার</string>
+    <string name="settings_asr_method">আসরের মাজহাব</string>
+    <string name="asr_hanafi">হানাফি</string>
+    <string name="asr_shafi">শাফেয়ী / জমহুর</string>
+    <string name="settings_minute_adjustments">মিনিট সমন্বয় (+/-)</string>
+    <string name="settings_section_notifications">আযান ও নোটিফিকেশন</string>
+    <string name="notif_mode_adhan">আযান ধ্বনি</string>
+    <string name="notif_mode_silent">নীরব</string>
+    <string name="notif_mode_off">বন্ধ</string>
+    <string name="settings_adhan_sound">আযানের সুর</string>
+    <string name="sound_makkah">মক্কা ধ্বনি</string>
+    <string name="sound_madinah">মদিনা ধ্বনি</string>
+    <string name="sound_soft">মৃদু সতর্কতা</string>
+    <string name="sound_system">সিস্টেম ডিফল্ট</string>
+    <string name="settings_silent_reminder">নামাজের সময় ফোন সাইলেন্ট রিমাইন্ডার</string>
+    <string name="settings_exact_alarm_hint">সঠিক সময়ে আযানের জন্য অ্যালার্ম অনুমতি প্রয়োজন</string>
+    <string name="settings_grant_exact_alarm">অনুমতি দিন</string>
+    <string name="settings_battery_guidance">ব্যাকগ্রাউন্ডে নির্ভুল আযানের জন্য ব্যাটারি অপটিমাইজেশন থেকে অ্যাপটি বাদ দিতে পারেন।</string>
+    <string name="settings_battery_action">ব্যাটারি সেটিংস</string>
+    <string name="settings_section_backup">ব্যাকআপ ও পুনরুদ্ধার (অফলাইন)</string>
+    <string name="settings_export_backup">স্থানীয় ব্যাকআপ সংরক্ষণ করুন</string>
+    <string name="settings_import_backup">ব্যাকআপ থেকে পুনরুদ্ধার করুন</string>
+    <string name="backup_success">ব্যাকআপ সফলভাবে সংরক্ষিত হয়েছে</string>
+    <string name="restore_success">তথ্য সফলভাবে পুনরুদ্ধার করা হয়েছে</string>
+    <string name="restore_failed">ব্যাকআপ ফাইলটি সঠিক নয়</string>
+    <string name="settings_about">অ্যাপ সম্পর্কে ও তথ্যসূত্র</string>
+
+    <!-- Permission Rationale -->
+    <string name="perm_location_title">অবস্থানের অনুমতি</string>
+    <string name="perm_location_rationale">আপনার শহরের সঠিক নামাজের সময় ও কিবলার দিক অফলাইনে হিসাব করার জন্য অবস্থান জানা প্রয়োজন। কোনো তথ্য বাইরে পাঠানো হয় না।</string>
+    <string name="perm_notif_title">নোটিফিকেশনের অনুমতি</string>
+    <string name="perm_notif_rationale">সময়মতো আযান ও ইসলামিক দিবসের রিমাইন্ডার দেখানোর জন্য নোটিফিকেশন অনুমতি প্রয়োজন।</string>
+    <string name="allow_action">অনুমতি দিন</string>
+    <string name="manual_city_action">শহর বেছে নিন</string>
+    <string name="close_action">বন্ধ করুন</string>
+
+    <!-- About Screen -->
+    <string name="about_title">নূর (Noor) সম্পর্কে</string>
+    <string name="about_privacy_title">শতভাগ অফলাইন ও গোপনীয়তা সুরক্ষিত</string>
+    <string name="about_privacy_desc">নূর অ্যাপে কোনো বিজ্ঞাপন, ট্র্যাকার, বিশ্লেষণ বা লগইন নেই। কুরআন, নামাজের সময়, ক্যালেন্ডার, কিবলা, ক্যালকুলেটর এবং দোয়া সম্পূর্ণ অফলাইনে চলে। শুধুমাত্র কুরআন অডিও ডাউনলোডের ক্ষেত্রে ইন্টারনেট ব্যবহৃত হয়।</string>
+    <string name="about_sources_title">তথ্যসূত্র ও ক্রেডিট</string>
+    <string name="about_source_quran">• কুরআন উসমানি টেক্সট: তানযিল / কিং ফাহদ কমপ্লেক্স (AlQuran Cloud যাচাইকৃত)।\n• বাংলা অনুবাদ: মাওলানা মুহিউদ্দীন খান (মদিনা মুনাওয়ারা সংস্করণ)।\n• ইংরেজি অনুবাদ: সহীহ ইন্টারন্যাশনাল (Sahih International)।\n• সংক্ষিপ্ত তাফসীর: তাফসীর আল-মুয়াসসার।\n• দোয়া ও যিকির: হিসনুল মুসলিম, সহীহ বুখারী, সহীহ মুসলিম, আবু দাউদ ও তিরমিযী থেকে সংগৃহীত।\n• নামাজ ও কিবলা গণনা: জ্যোতির্বিজ্ঞান ভিত্তিক Adhan লাইব্রেরি।</string>
+</resources>

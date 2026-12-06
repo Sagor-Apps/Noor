@@ -1,0 +1,8 @@
+{
+  "name": "Remix Noor Islamic Companion",
+  "description": "A lightweight, fully offline Islamic app featuring prayer times, Quran, Qibla direction, and essential tools in one interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

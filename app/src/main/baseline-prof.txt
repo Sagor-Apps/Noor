@@ -1,0 +1,7 @@
+HSPLcom/example/NoorApplication;-><init>()V
+HSPLcom/example/NoorApplication;->onCreate()V
+HSPLcom/example/MainActivity;->onCreate(Landroid/os/Bundle;)V
+HSPLcom/example/domain/calculator/PrayerTimeCalculator;->calculateSchedule(DDLjava/lang/String;JLcom/example/domain/model/CalculationMethodOption;Lcom/example/domain/model/AsrMethodOption;Lcom/example/domain/model/PrayerAdjustments;)Lcom/example/domain/model/DailyPrayerSchedule;
+HSPLcom/example/util/HijriCalendarEngine;->todayHijri(Ljava/lang/String;I)Lcom/example/util/HijriDate;
+HSPLcom/example/data/local/datastore/SettingsDataStore;->getSettingsFlow()Lkotlinx/coroutines/flow/Flow;
+HSPLcom/example/presentation/home/HomeScreenKt;->HomeScreen(Landroidx/compose/ui/Modifier;Lcom/example/presentation/home/HomeViewModel;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
