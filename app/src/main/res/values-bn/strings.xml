@@ -151,6 +151,8 @@
     <string name="tool_duas_desc">সকাল-সন্ধ্যা, নামাজের পর ও ঘুমের দোয়া</string>
     <string name="tool_tracker">সালাত ট্র্যাকার</string>
     <string name="tool_tracker_desc">দৈনিক ৫ ওয়াক্ত ও সাপ্তাহিক অগ্রগতি</string>
+    <string name="tool_memorizer">কুরআন হিফজ (মুখস্থ)</string>
+    <string name="tool_memorizer_desc">আয়াত অনুযায়ী মুখস্থ, লুকিয়ে পরীক্ষা ও পুনরাবৃত্তি</string>
 
     <!-- Qibla -->
     <string name="qibla_title">কিবলা কম্পাস</string>
@@ -259,6 +261,34 @@
     <string name="tracker_today_progress">আজকের সালাত</string>
     <string name="tracker_weekly_overview">গত ৭ দিনের সারসংক্ষেপ</string>
     <string name="tracker_completed_of">%1$s / %2$s ওয়াক্ত সম্পন্ন</string>
+    <string name="tracker_streak_days">%1$s দিন স্ট্রিক</string>
+    <string name="tracker_weekly_rate">সাপ্তাহিক %1$s%%</string>
+    <string name="tracker_all_done_msg">মাশাআল্লাহ! আজকের ৫ ওয়াক্ত সম্পন্ন হয়েছে</string>
+
+    <!-- Quran Memorizer -->
+    <string name="memorizer_title">কুরআন হিফজ (মুখস্থ)</string>
+    <string name="memorizer_subtitle">আয়াত অনুযায়ী মুখস্থ ও অনুশীলন</string>
+    <string name="memorizer_overall_progress">সামগ্রিক হিফজ অগ্রগতি</string>
+    <string name="memorizer_stat_memorized">মুখস্থ</string>
+    <string name="memorizer_stat_learning">চলমান</string>
+    <string name="memorizer_stat_surahs">সম্পূর্ণ সূরা</string>
+    <string name="memorizer_filter_all">সকল</string>
+    <string name="memorizer_filter_in_progress">চলমান</string>
+    <string name="memorizer_filter_completed">সম্পূর্ণ</string>
+    <string name="memorizer_empty_filter">এই বিভাগে এখনো কোনো সূরা নেই। অনুশীলন শুরু করতে "সকল" থেকে একটি সূরা বেছে নিন।</string>
+    <string name="memorizer_reset_title">অগ্রগতি রিসেট করবেন?</string>
+    <string name="memorizer_reset_desc">%1$s সূরার মুখস্থ ও পুনরাবৃত্তি তথ্য মুছে ফেলা হবে।</string>
+    <string name="memorizer_reset_confirm">রিসেট করুন</string>
+    <string name="memorizer_badge_memorized">মুখস্থ সম্পন্ন</string>
+    <string name="memorizer_badge_learning">অনুশীলন</string>
+    <string name="memorizer_recall_hidden_title">মুখস্থ পরীক্ষা মোড চালু</string>
+    <string name="memorizer_recall_hidden_hint">মনে মনে তিলাওয়াত করুন, এরপর দেখতে ট্যাপ করুন</string>
+    <string name="memorizer_reveal_arabic">আরবি দেখুন</string>
+    <string name="memorizer_hide_arabic">আরবি লুকান</string>
+    <string name="memorizer_repeat_count">পুনরাবৃত্তি: %1$s</string>
+    <string name="memorizer_mark_memorized">মুখস্থ হয়েছে</string>
+    <string name="memorizer_prev_ayah">পূর্ববর্তী</string>
+    <string name="memorizer_next_ayah">পরবর্তী</string>
 
     <!-- Settings & Permissions & About -->
     <string name="settings_title">সেটিংস</string>
@@ -321,6 +351,7 @@
 
     <!-- About Screen -->
     <string name="about_title">নূর (Noor) সম্পর্কে</string>
+    <string name="about_version_label">সংস্করণ %1$s</string>
     <string name="about_privacy_title">শতভাগ অফলাইন ও গোপনীয়তা সুরক্ষিত</string>
     <string name="about_privacy_desc">নূর অ্যাপে কোনো বিজ্ঞাপন, ট্র্যাকার, বিশ্লেষণ বা লগইন নেই। কুরআন, নামাজের সময়, ক্যালেন্ডার, কিবলা, ক্যালকুলেটর এবং দোয়া সম্পূর্ণ অফলাইনে চলে। শুধুমাত্র কুরআন অডিও ডাউনলোডের ক্ষেত্রে ইন্টারনেট ব্যবহৃত হয়।</string>
     <string name="about_sources_title">তথ্যসূত্র ও ক্রেডিট</string>

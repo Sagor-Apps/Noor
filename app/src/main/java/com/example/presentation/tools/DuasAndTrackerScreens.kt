@@ -4,12 +4,20 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.view.HapticFeedbackConstants
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,17 +29,18 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -41,8 +50,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
@@ -57,6 +70,7 @@ import com.example.R
 import com.example.core.designsystem.ArabicUiFontFamily
 import com.example.core.designsystem.GlassCard
 import com.example.core.designsystem.GoldBadge
+import com.example.core.designsystem.NoorAnimatedProgressBar
 import com.example.core.designsystem.NoorThemeTokens
 import com.example.core.designsystem.SectionHeader
 import com.example.domain.model.AppLanguage
@@ -88,10 +102,14 @@ fun DuasScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(stringResource(R.string.duas_title)) },
+            title = { Text(stringResource(R.string.duas_title), color = ext.textPrimary) },
             navigationIcon = {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("duas_back_button")) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action))
+                    Icon(
+                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.close_action),
+                        tint = ext.textPrimary,
+                    )
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -228,6 +246,7 @@ fun PrayerTrackerScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val ext = NoorThemeTokens.colors
     val useBnDigits = state.settings.useBanglaDigits
+    val view = LocalView.current
 
     val fivePrayers = listOf(
         PrayerName.FAJR to state.todayLog.fajr,
@@ -240,10 +259,14 @@ fun PrayerTrackerScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(stringResource(R.string.tracker_title)) },
+            title = { Text(stringResource(R.string.tracker_title), color = ext.textPrimary) },
             navigationIcon = {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("tracker_back_button")) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action))
+                    Icon(
+                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.close_action),
+                        tint = ext.textPrimary,
+                    )
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -259,13 +282,18 @@ fun PrayerTrackerScreen(
             ) {
                 item {
                     GlassCard(cornerRadius = 24.dp, highlighted = true, modifier = Modifier.fillMaxWidth()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(stringResource(R.string.tracker_today_progress), style = MaterialTheme.typography.titleMedium, color = ext.textPrimary)
+                                Text(
+                                    stringResource(R.string.tracker_today_progress),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = ext.textPrimary,
+                                    fontWeight = FontWeight.Bold,
+                                )
                                 GoldBadge(
                                     text = stringResource(
                                         R.string.tracker_completed_of,
@@ -274,21 +302,93 @@ fun PrayerTrackerScreen(
                                     ),
                                 )
                             }
-                            LinearProgressIndicator(
-                                progress = { completedToday / 5f },
-                                modifier = Modifier.fillMaxWidth(),
-                                color = ext.trackerGreen,
+
+                            NoorAnimatedProgressBar(
+                                progress = completedToday / 5f,
+                                height = 9.dp,
+                                startColor = ext.accentBlue,
+                                endColor = ext.trackerGreen,
                             )
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Surface(
+                                    shape = RoundedCornerShape(14.dp),
+                                    color = ext.trackerGreen.copy(alpha = 0.14f),
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.LocalFireDepartment,
+                                            contentDescription = null,
+                                            tint = ext.trackerDotGlow,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                        Text(
+                                            text = stringResource(
+                                                R.string.tracker_streak_days,
+                                                DigitFormatter.formatNumber(state.streakDays, useBnDigits),
+                                            ),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = ext.textPrimary,
+                                            fontWeight = FontWeight.SemiBold,
+                                        )
+                                    }
+                                }
+                                Surface(
+                                    shape = RoundedCornerShape(14.dp),
+                                    color = ext.goldContainer,
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    Box(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Text(
+                                            text = stringResource(
+                                                R.string.tracker_weekly_rate,
+                                                DigitFormatter.formatNumber(state.weeklyPercent, useBnDigits),
+                                            ),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = ext.onGoldContainer,
+                                            fontWeight = FontWeight.SemiBold,
+                                        )
+                                    }
+                                }
+                            }
+
+                            AnimatedVisibility(visible = completedToday == 5) {
+                                Text(
+                                    text = stringResource(R.string.tracker_all_done_msg),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = ext.trackerDotGlow,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            }
                         }
                     }
                 }
 
                 items(fivePrayers.size) { index ->
                     val (prayer, done) = fivePrayers[index]
+                    val checkScale by animateFloatAsState(
+                        targetValue = if (done) 1.08f else 1f,
+                        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                        label = "prayer_check_bounce_${prayer.name}",
+                    )
                     GlassCard(
                         cornerRadius = 20.dp,
                         highlighted = done,
-                        onClick = { viewModel.togglePrayer(prayer) },
+                        onClick = {
+                            view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                            viewModel.togglePrayer(prayer)
+                        },
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("tracker_prayer_${prayer.name}"),
@@ -308,7 +408,12 @@ fun PrayerTrackerScreen(
                                 imageVector = if (done) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
                                 contentDescription = null,
                                 tint = if (done) ext.trackerGreen else ext.textSecondary,
-                                modifier = Modifier.size(28.dp),
+                                modifier = Modifier
+                                    .size(28.dp)
+                                    .graphicsLayer {
+                                        scaleX = checkScale
+                                        scaleY = checkScale
+                                    },
                             )
                         }
                     }
@@ -320,38 +425,63 @@ fun PrayerTrackerScreen(
                     Spacer(modifier = Modifier.height(8.dp))
                     GlassCard(cornerRadius = 22.dp, modifier = Modifier.fillMaxWidth()) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
                             horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = Alignment.Bottom,
                         ) {
-                            state.weekly.forEach { day ->
+                            state.weekly.forEachIndexed { idx, day ->
+                                val isToday = idx == state.weekly.lastIndex
+                                val barFraction by animateFloatAsState(
+                                    targetValue = (day.completedCount / 5f).coerceIn(0.06f, 1f),
+                                    animationSpec = tween(durationMillis = 450),
+                                    label = "weekly_bar_${day.dateIso}",
+                                )
+                                val barBrush = if (day.completedCount == 5) {
+                                    Brush.verticalGradient(listOf(ext.trackerDotGlow, ext.trackerGreen))
+                                } else {
+                                    Brush.verticalGradient(listOf(ext.accentBlue, ext.iconMidTint))
+                                }
+
                                 Column(
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.spacedBy(6.dp),
                                 ) {
-                                    Surface(
-                                        shape = CircleShape,
-                                        color = if (day.completedCount == 5) ext.goldContainer else MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
-                                        modifier = Modifier.size(38.dp),
+                                    Text(
+                                        text = DigitFormatter.formatNumber(day.completedCount, useBnDigits),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = if (day.completedCount == 5) ext.trackerDotGlow else ext.textPrimary,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .width(22.dp)
+                                            .height(78.dp)
+                                            .clip(RoundedCornerShape(12.dp))
+                                            .background(ext.dividerColor.copy(alpha = 0.45f)),
+                                        contentAlignment = Alignment.BottomCenter,
                                     ) {
-                                        Box(contentAlignment = Alignment.Center) {
-                                            Text(
-                                                text = DigitFormatter.formatNumber(day.completedCount, useBnDigits),
-                                                style = MaterialTheme.typography.labelLarge,
-                                                color = if (day.completedCount == 5) ext.goldAccent else ext.textPrimary,
-                                                fontWeight = FontWeight.Bold,
-                                            )
-                                        }
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .fillMaxHeight(barFraction)
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .background(barBrush),
+                                        )
                                     }
                                     Text(
                                         text = day.dayLabel,
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = ext.textSecondary,
+                                        color = if (isToday) ext.accentBlue else ext.textSecondary,
+                                        fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
                                     )
                                 }
                             }
                         }
                     }
                 }
+                item { Spacer(modifier = Modifier.height(14.dp)) }
             }
         }
     }

@@ -1,6 +1,14 @@
 package com.example.presentation.tools
 
 import android.view.HapticFeedbackConstants
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,8 +41,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -74,10 +84,14 @@ fun TasbihScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(stringResource(R.string.tasbih_title)) },
+            title = { Text(stringResource(R.string.tasbih_title), color = ext.textPrimary) },
             navigationIcon = {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("tasbih_back_button")) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action))
+                    Icon(
+                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.close_action),
+                        tint = ext.textPrimary,
+                    )
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -128,7 +142,20 @@ fun TasbihScreen(
 
                 // Giant Tactile Tap Ring
                 item {
-                    val progress = (state.count.toFloat() / state.target.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                    val rawProgress = (state.count.toFloat() / state.target.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                    val animatedProgress by animateFloatAsState(
+                        targetValue = rawProgress,
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioNoBouncy,
+                            stiffness = Spring.StiffnessMediumLow,
+                        ),
+                        label = "tasbih_ring_progress",
+                    )
+                    val ringBrush = remember(ext) {
+                        Brush.sweepGradient(
+                            colors = listOf(ext.accentBlue, ext.trackerGreen, ext.accentBlue),
+                        )
+                    }
                     GlassCard(
                         cornerRadius = 32.dp,
                         highlighted = true,
@@ -144,21 +171,23 @@ fun TasbihScreen(
                             .testTag("tasbih_tap_area"),
                     ) {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Canvas(modifier = Modifier.size(200.dp)) {
+                            Canvas(modifier = Modifier.size(204.dp)) {
                                 drawArc(
-                                    color = ext.glassBorder,
+                                    color = ext.dividerColor.copy(alpha = 0.65f),
                                     startAngle = -90f,
                                     sweepAngle = 360f,
                                     useCenter = false,
-                                    style = Stroke(width = 10.dp.toPx(), cap = StrokeCap.Round),
+                                    style = Stroke(width = 11.dp.toPx(), cap = StrokeCap.Round),
                                 )
-                                drawArc(
-                                    color = ext.goldAccent,
-                                    startAngle = -90f,
-                                    sweepAngle = 360f * progress,
-                                    useCenter = false,
-                                    style = Stroke(width = 10.dp.toPx(), cap = StrokeCap.Round),
-                                )
+                                if (animatedProgress > 0.002f) {
+                                    drawArc(
+                                        brush = ringBrush,
+                                        startAngle = -90f,
+                                        sweepAngle = 360f * animatedProgress,
+                                        useCenter = false,
+                                        style = Stroke(width = 11.dp.toPx(), cap = StrokeCap.Round),
+                                    )
+                                }
                             }
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
@@ -166,12 +195,20 @@ fun TasbihScreen(
                                     style = MaterialTheme.typography.titleMedium,
                                     color = ext.goldAccent,
                                 )
-                                Text(
-                                    text = DigitFormatter.formatNumber(state.count, useBnDigits),
-                                    style = MaterialTheme.typography.displaySmall,
-                                    color = ext.textPrimary,
-                                    fontWeight = FontWeight.Bold,
-                                )
+                                AnimatedContent(
+                                    targetState = state.count,
+                                    transitionSpec = {
+                                        (fadeIn() + scaleIn(initialScale = 0.9f)).togetherWith(fadeOut())
+                                    },
+                                    label = "tasbih_count_anim",
+                                ) { countVal ->
+                                    Text(
+                                        text = DigitFormatter.formatNumber(countVal, useBnDigits),
+                                        style = MaterialTheme.typography.displaySmall,
+                                        color = ext.textPrimary,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                }
                                 Text(
                                     text = "/ ${DigitFormatter.formatNumber(state.target, useBnDigits)}",
                                     style = MaterialTheme.typography.bodySmall,
@@ -213,7 +250,11 @@ fun TasbihScreen(
                         )
                         if (state.history.isNotEmpty()) {
                             IconButton(onClick = { viewModel.clearHistory() }) {
-                                Icon(Icons.Rounded.DeleteOutline, contentDescription = null)
+                                Icon(
+                                    Icons.Rounded.DeleteOutline,
+                                    contentDescription = null,
+                                    tint = ext.textSecondary,
+                                )
                             }
                         }
                     }

@@ -390,6 +390,9 @@ data class PrayerTrackerUiState(
     val todayIso: String = "",
     val todayLog: PrayerLogEntity = PrayerLogEntity(""),
     val weekly: List<WeeklyDaySummary> = emptyList(),
+    val streakDays: Int = 0,
+    val weeklyCompletedCount: Int = 0,
+    val weeklyPercent: Int = 0,
 )
 
 @HiltViewModel
@@ -408,7 +411,8 @@ class PrayerTrackerViewModel @Inject constructor(
     val uiState: StateFlow<PrayerTrackerUiState> = combine(
         settingsDataStore.settingsFlow,
         toolsRepository.observeWeeklyPrayerLogs(last7Days),
-    ) { settings, logsMap ->
+        toolsRepository.observeAllPrayerLogs(),
+    ) { settings, logsMap, allLogs ->
         val locale = if (settings.language == com.example.domain.model.AppLanguage.BANGLA) {
             Locale.forLanguageTag("bn-BD")
         } else {
@@ -424,11 +428,17 @@ class PrayerTrackerViewModel @Inject constructor(
                 log = log,
             )
         }
+        val weeklyTotal = weekly.sumOf { it.completedCount }
+        val weeklyPct = ((weeklyTotal * 100f) / 35f).toInt().coerceIn(0, 100)
+        val streak = toolsRepository.computePrayerStreak(allLogs, todayIso)
         PrayerTrackerUiState(
             settings = settings,
             todayIso = todayIso,
             todayLog = logsMap[todayIso] ?: PrayerLogEntity(dateIso = todayIso),
             weekly = weekly,
+            streakDays = streak,
+            weeklyCompletedCount = weeklyTotal,
+            weeklyPercent = weeklyPct,
         )
     }.stateIn(
         scope = viewModelScope,

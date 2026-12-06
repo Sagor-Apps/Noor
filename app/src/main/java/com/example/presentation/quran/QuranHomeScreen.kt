@@ -18,7 +18,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -61,6 +63,7 @@ fun QuranHomeScreen(
     modifier: Modifier = Modifier,
     viewModel: QuranViewModel = hiltViewModel(),
     onOpenSurah: (surahNumber: Int, initialAyah: Int) -> Unit,
+    onOpenMemorizer: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val ext = NoorThemeTokens.colors
@@ -211,6 +214,47 @@ fun QuranHomeScreen(
                     }
                     Spacer(modifier = Modifier.height(10.dp))
                 }
+
+                // Quran Memorizer (Hifz) Card
+                GlassCard(
+                    cornerRadius = 18.dp,
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+                    onClick = onOpenMemorizer,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("quran_memorizer_card"),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                            Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = ext.trackerDotGlow)
+                            Spacer(modifier = Modifier.width(10.dp))
+                            Column {
+                                Text(
+                                    text = stringResource(R.string.memorizer_title),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = ext.textPrimary,
+                                )
+                                Text(
+                                    text = stringResource(R.string.memorizer_subtitle),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = ext.textSecondary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            contentDescription = stringResource(R.string.memorizer_title),
+                            tint = ext.textSecondary,
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(10.dp))
 
                 // Segmented Tabs
                 val tabLabels = listOf(

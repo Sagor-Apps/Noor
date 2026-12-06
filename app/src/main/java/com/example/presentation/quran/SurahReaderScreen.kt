@@ -44,7 +44,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -84,6 +83,7 @@ import com.example.core.designsystem.ArabicUiFontFamily
 import com.example.core.designsystem.GlassCard
 import com.example.core.designsystem.GoldBadge
 import com.example.core.designsystem.IslamicPatternBackground
+import com.example.core.designsystem.NoorAnimatedProgressBar
 import com.example.core.designsystem.NoorTheme
 import com.example.core.designsystem.NoorThemeTokens
 import com.example.core.designsystem.QuranArabicFontFamily
@@ -265,7 +265,7 @@ fun SurahReaderScreen(
                     TopAppBar(
                         title = {
                             Column {
-                                Text(surahTitle, maxLines = 1)
+                                Text(surahTitle, maxLines = 1, color = ext.textPrimary)
                                 if (surah != null) {
                                     Text(
                                         text = "${surah.nameArabic} • ${
@@ -282,12 +282,20 @@ fun SurahReaderScreen(
                         },
                         navigationIcon = {
                             IconButton(onClick = onBack, modifier = Modifier.testTag("reader_back_button")) {
-                                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action))
+                                Icon(
+                                    Icons.AutoMirrored.Rounded.ArrowBack,
+                                    contentDescription = stringResource(R.string.close_action),
+                                    tint = ext.textPrimary,
+                                )
                             }
                         },
                         actions = {
                             IconButton(onClick = { showJumpDialog = true }) {
-                                Icon(Icons.Rounded.Numbers, contentDescription = stringResource(R.string.go_to_ayah))
+                                Icon(
+                                    Icons.Rounded.Numbers,
+                                    contentDescription = stringResource(R.string.go_to_ayah),
+                                    tint = ext.textPrimary,
+                                )
                             }
                             IconButton(onClick = { viewModel.toggleTranslation() }) {
                                 Icon(
@@ -304,7 +312,11 @@ fun SurahReaderScreen(
                                 )
                             }
                             IconButton(onClick = { showReaderSettings = true }) {
-                                Icon(Icons.Rounded.FormatSize, contentDescription = stringResource(R.string.font_settings_title))
+                                Icon(
+                                    Icons.Rounded.FormatSize,
+                                    contentDescription = stringResource(R.string.font_settings_title),
+                                    tint = ext.textPrimary,
+                                )
                             }
                         },
                         colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -401,10 +413,11 @@ fun SurahReaderScreen(
 
                                 AnimatedVisibility(visible = playback.activeSurahNumber == surahNum && playback.durationMs > 0L) {
                                     val ratio = (playback.positionMs.toFloat() / playback.durationMs.coerceAtLeast(1L).toFloat()).coerceIn(0f, 1f)
-                                    LinearProgressIndicator(
-                                        progress = { ratio },
-                                        modifier = Modifier.fillMaxWidth(),
-                                        color = ext.goldAccent,
+                                    NoorAnimatedProgressBar(
+                                        progress = ratio,
+                                        height = 6.dp,
+                                        startColor = ext.accentBlue,
+                                        endColor = ext.goldAccent,
                                     )
                                 }
                             }

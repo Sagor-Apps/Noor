@@ -2,6 +2,8 @@ package com.example.di
 
 import android.content.Context
 import androidx.room.Room
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.data.local.db.quran.DuaDao
 import com.example.data.local.db.quran.QuranDao
 import com.example.data.local.db.quran.QuranDatabase
@@ -17,6 +19,23 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
+
+    private val MIGRATION_1_2 = object : Migration(1, 2) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `memorized_ayahs` (
+                    `surah_number` INTEGER NOT NULL,
+                    `ayah_number` INTEGER NOT NULL,
+                    `status` INTEGER NOT NULL,
+                    `repetitions` INTEGER NOT NULL,
+                    `updated_at` INTEGER NOT NULL,
+                    PRIMARY KEY(`surah_number`, `ayah_number`)
+                )
+                """.trimIndent()
+            )
+        }
+    }
 
     @Provides
     @Singleton
@@ -38,7 +57,9 @@ object DatabaseModule {
             context,
             UserDataDatabase::class.java,
             "noor_user.db",
-        ).build()
+        )
+            .addMigrations(MIGRATION_1_2)
+            .build()
     }
 
     @Provides

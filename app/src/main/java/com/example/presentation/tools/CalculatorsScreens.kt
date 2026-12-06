@@ -97,10 +97,10 @@ fun ZakatScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(title) },
+            title = { Text(title, color = ext.textPrimary) },
             navigationIcon = {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("zakat_back_button")) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action))
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action), tint = ext.textPrimary)
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -288,10 +288,10 @@ fun MirathScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(title) },
+            title = { Text(title, color = ext.textPrimary) },
             navigationIcon = {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("mirath_back_button")) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action))
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action), tint = ext.textPrimary)
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -372,7 +372,7 @@ fun MirathScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(stringResource(R.string.mirath_has_spouse))
+                                Text(stringResource(R.string.mirath_has_spouse), color = ext.textPrimary)
                                 Switch(
                                     checked = input.hasSpouse,
                                     onCheckedChange = { checked -> viewModel.updateMirath { it.copy(hasSpouse = checked) } },
@@ -395,7 +395,7 @@ fun MirathScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(stringResource(R.string.mirath_father_alive))
+                                Text(stringResource(R.string.mirath_father_alive), color = ext.textPrimary)
                                 Switch(
                                     checked = input.fatherAlive,
                                     onCheckedChange = { checked -> viewModel.updateMirath { it.copy(fatherAlive = checked) } },
@@ -406,7 +406,7 @@ fun MirathScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(stringResource(R.string.mirath_mother_alive))
+                                Text(stringResource(R.string.mirath_mother_alive), color = ext.textPrimary)
                                 Switch(
                                     checked = input.motherAlive,
                                     onCheckedChange = { checked -> viewModel.updateMirath { it.copy(motherAlive = checked) } },
@@ -543,10 +543,10 @@ fun FitrahScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(title) },
+            title = { Text(title, color = ext.textPrimary) },
             navigationIcon = {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("fitrah_back_button")) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action))
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action), tint = ext.textPrimary)
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),

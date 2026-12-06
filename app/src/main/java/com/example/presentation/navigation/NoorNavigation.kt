@@ -5,6 +5,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
@@ -72,6 +74,7 @@ import com.example.presentation.calendar.CalendarScreen
 import com.example.presentation.home.HomeScreen
 import com.example.presentation.prayer.PrayerTimesScreen
 import com.example.presentation.quran.QuranHomeScreen
+import com.example.presentation.quran.QuranMemorizerScreen
 import com.example.presentation.quran.SurahReaderScreen
 import com.example.presentation.settings.AboutScreen
 import com.example.presentation.settings.SettingsScreen
@@ -99,6 +102,7 @@ import kotlinx.serialization.Serializable
 @Serializable object FitrahRoute
 @Serializable object DuasRoute
 @Serializable object PrayerTrackerRoute
+@Serializable object QuranMemorizerRoute
 @Serializable object AboutRoute
 
 private data class TopLevelTab(
@@ -145,6 +149,7 @@ fun NoorAppRoot() {
 
             Scaffold(
                 containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.onBackground,
                 contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 bottomBar = {
                     if (showBottomBar && !useRail) {
@@ -194,7 +199,10 @@ fun NoorAppRoot() {
                         NavHost(
                             navController = navController,
                             startDestination = HomeRoute,
-                            enterTransition = { fadeIn(animationSpec = tween(220)) },
+                            enterTransition = {
+                                fadeIn(animationSpec = tween(220)) +
+                                    scaleIn(initialScale = 0.98f, animationSpec = tween(220))
+                            },
                             exitTransition = { fadeOut(animationSpec = tween(180)) },
                         ) {
                             composable<HomeRoute> {
@@ -211,6 +219,7 @@ fun NoorAppRoot() {
                                     onOpenMirath = { navController.navigate(MirathRoute) },
                                     onOpenCalendar = { navigateToTab(CalendarRoute) },
                                     onOpenTracker = { navController.navigate(PrayerTrackerRoute) },
+                                    onOpenMemorizer = { navController.navigate(QuranMemorizerRoute) },
                                 )
                             }
                             composable<QuranRoute> {
@@ -218,6 +227,7 @@ fun NoorAppRoot() {
                                     onOpenSurah = { surah, ayah ->
                                         navController.navigate(SurahReaderRoute(surah, ayah))
                                     },
+                                    onOpenMemorizer = { navController.navigate(QuranMemorizerRoute) },
                                 )
                             }
                             composable<SurahReaderRoute> {
@@ -236,6 +246,7 @@ fun NoorAppRoot() {
                                     onOpenFitrah = { navController.navigate(FitrahRoute) },
                                     onOpenDuas = { navController.navigate(DuasRoute) },
                                     onOpenTracker = { navController.navigate(PrayerTrackerRoute) },
+                                    onOpenMemorizer = { navController.navigate(QuranMemorizerRoute) },
                                 )
                             }
                             composable<SettingsRoute> {
@@ -267,6 +278,9 @@ fun NoorAppRoot() {
                             }
                             composable<PrayerTrackerRoute> {
                                 PrayerTrackerScreen(onBack = { navController.popBackStack() })
+                            }
+                            composable<QuranMemorizerRoute> {
+                                QuranMemorizerScreen(onBack = { navController.popBackStack() })
                             }
                             composable<AboutRoute> {
                                 AboutScreen(onBack = { navController.popBackStack() })

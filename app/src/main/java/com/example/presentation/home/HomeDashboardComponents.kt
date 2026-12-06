@@ -1,7 +1,10 @@
 package com.example.presentation.home
 
+import android.view.HapticFeedbackConstants
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -27,6 +30,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,12 +44,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -56,6 +61,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.core.designsystem.NoorAnimatedProgressBar
 import com.example.core.designsystem.NoorThemeTokens
 import com.example.data.local.db.user.PrayerLogEntity
 import com.example.domain.model.PrayerName
@@ -85,18 +91,27 @@ fun PrayerCountdownGauge(
     val ext = NoorThemeTokens.colors
     val animatedProgress by animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
-        animationSpec = tween(durationMillis = 450),
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "prayer_gauge_progress",
     )
-    val trackColor = ext.dividerColor.copy(alpha = 0.9f)
-    val activeColor = if (ext.isDark) Color.White else ext.accentBlue
+    val trackColor = ext.dividerColor.copy(alpha = 0.85f)
+    val knobColor = if (ext.isDark) Color.White else ext.accentBlue
+    val arcBrush = remember(ext) {
+        Brush.linearGradient(
+            colors = if (ext.isDark) {
+                listOf(ext.accentBlue, Color.White)
+            } else {
+                listOf(ext.accentBlue, ext.trackerGreen)
+            },
+        )
+    }
 
     Box(
         modifier = modifier.size(138.dp),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
-            val strokePx = 4.2.dp.toPx()
+            val strokePx = 4.6.dp.toPx()
             val inset = 9.dp.toPx()
             val arcSize = Size(size.width - inset * 2f, size.height - inset * 2f)
             val topLeft = Offset(inset, inset)
@@ -116,7 +131,7 @@ fun PrayerCountdownGauge(
             val activeSweep = totalSweep * animatedProgress
             if (activeSweep > 0.5f) {
                 drawArc(
-                    color = activeColor,
+                    brush = arcBrush,
                     startAngle = startAngle,
                     sweepAngle = activeSweep,
                     useCenter = false,
@@ -133,12 +148,12 @@ fun PrayerCountdownGauge(
             val knobCenter = Offset(cx, cy)
 
             drawCircle(
-                color = activeColor.copy(alpha = 0.28f),
+                color = knobColor.copy(alpha = 0.28f),
                 radius = 8.5.dp.toPx(),
                 center = knobCenter,
             )
             drawCircle(
-                color = activeColor,
+                color = knobColor,
                 radius = 5.dp.toPx(),
                 center = knobCenter,
             )
@@ -156,9 +171,12 @@ fun PrayerCountdownGauge(
             )
             Text(
                 text = countdownText,
-                fontSize = 18.sp,
-                lineHeight = 22.sp,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontSize = 18.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFeatureSettings = "tnum",
+                ),
                 color = ext.textPrimary,
                 maxLines = 1,
                 softWrap = false,
@@ -240,9 +258,12 @@ fun HomePrayerTrackerSection(
     onTogglePrayer: (PrayerName) -> Unit,
     onOpenFullTracker: () -> Unit,
     completedFormatted: String,
+    streakDays: Int = 0,
+    streakBadgeText: String? = null,
     modifier: Modifier = Modifier,
 ) {
     val ext = NoorThemeTokens.colors
+    val view = LocalView.current
     val prayers = listOf(
         PrayerName.FAJR to todayLog.fajr,
         PrayerName.DHUHR to todayLog.dhuhr,
@@ -250,50 +271,94 @@ fun HomePrayerTrackerSection(
         PrayerName.MAGHRIB to todayLog.maghrib,
         PrayerName.ISHA to todayLog.isha,
     )
+    val completedFraction = prayers.count { it.second } / 5f
 
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Surface(
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(12.dp),
             color = ext.tileContainer.copy(alpha = 0.85f),
             border = BorderStroke(0.75.dp, ext.dividerColor.copy(alpha = 0.55f)),
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(onClick = onOpenFullTracker),
         ) {
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 14.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(
-                    text = stringResource(R.string.tracker_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = ext.textPrimary,
-                )
                 Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    Text(
-                        text = completedFormatted,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = ext.accentBlue,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                        contentDescription = stringResource(R.string.tracker_title),
-                        tint = ext.textSecondary,
-                        modifier = Modifier.size(18.dp),
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.tracker_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = ext.textPrimary,
+                        )
+                        if (streakDays > 0 && !streakBadgeText.isNullOrBlank()) {
+                            Surface(
+                                shape = CircleShape,
+                                color = ext.trackerGreen.copy(alpha = 0.16f),
+                                border = BorderStroke(0.75.dp, ext.trackerGreen.copy(alpha = 0.45f)),
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(3.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.LocalFireDepartment,
+                                        contentDescription = null,
+                                        tint = ext.trackerDotGlow,
+                                        modifier = Modifier.size(12.dp),
+                                    )
+                                    Text(
+                                        text = streakBadgeText,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = ext.trackerDotGlow,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Text(
+                            text = completedFormatted,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (completedFraction >= 1f) ext.trackerDotGlow else ext.accentBlue,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            contentDescription = stringResource(R.string.tracker_title),
+                            tint = ext.textSecondary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
                 }
+
+                NoorAnimatedProgressBar(
+                    progress = completedFraction,
+                    height = 5.dp,
+                    startColor = ext.accentBlue,
+                    endColor = ext.trackerGreen,
+                )
             }
         }
 
@@ -317,6 +382,11 @@ fun HomePrayerTrackerSection(
                     animationSpec = tween(220),
                     label = "tracker_border_${prayer.name}",
                 )
+                val checkScale by animateFloatAsState(
+                    targetValue = if (checked) 1f else 0.85f,
+                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                    label = "tracker_check_scale_${prayer.name}",
+                )
 
                 Box(
                     modifier = Modifier
@@ -325,7 +395,10 @@ fun HomePrayerTrackerSection(
                         .clip(RoundedCornerShape(50))
                         .clickable(
                             role = Role.Checkbox,
-                            onClick = { onTogglePrayer(prayer) },
+                            onClick = {
+                                view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                                onTogglePrayer(prayer)
+                            },
                         )
                         .semantics { contentDescription = label }
                         .testTag("home_tracker_${prayer.name}"),
@@ -361,6 +434,10 @@ fun HomePrayerTrackerSection(
                                 Box(
                                     modifier = Modifier
                                         .size(18.dp)
+                                        .graphicsLayer {
+                                            scaleX = checkScale
+                                            scaleY = checkScale
+                                        }
                                         .background(Color.White, CircleShape),
                                     contentAlignment = Alignment.Center,
                                 ) {

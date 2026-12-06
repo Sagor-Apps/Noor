@@ -52,6 +52,8 @@ data class HomeUiState(
     val readingProgress: ReadingProgressEntity? = null,
     val todayIso: String = "",
     val todayPrayerLog: PrayerLogEntity = PrayerLogEntity(""),
+    val prayerStreakDays: Int = 0,
+    val memorizedAyahCount: Int = 0,
     val hasLocationPermission: Boolean = false,
     val locationRationaleDismissed: Boolean = false,
     val isRefreshingLocation: Boolean = false,
@@ -105,12 +107,22 @@ class HomeViewModel @Inject constructor(
         toolsRepository.observePrayerLog(iso)
     }
 
+    private data class UserDataBundle(
+        val settings: AppSettings,
+        val progress: ReadingProgressEntity?,
+        val prayerLog: PrayerLogEntity,
+        val allPrayerLogs: List<PrayerLogEntity>,
+        val memorizedCount: Int,
+    )
+
     private val userDataFlow = combine(
         settingsDataStore.settingsFlow,
         quranRepository.observeReadingProgress(),
         todayPrayerLogFlow,
-    ) { settings, progress, prayerLog ->
-        Triple(settings, progress, prayerLog)
+        toolsRepository.observeAllPrayerLogs(),
+        quranRepository.observeAllMemorizedAyahs().map { list -> list.count { it.status == 2 } },
+    ) { settings, progress, prayerLog, allLogs, memorizedCount ->
+        UserDataBundle(settings, progress, prayerLog, allLogs, memorizedCount)
     }
 
     private val transientFlow = combine(
@@ -124,7 +136,10 @@ class HomeViewModel @Inject constructor(
     val uiState: StateFlow<HomeUiState> = combine(
         userDataFlow,
         transientFlow,
-    ) { (settings, progress, prayerLog), (nowMs, dismissed, refreshing) ->
+    ) { bundle, (nowMs, dismissed, refreshing) ->
+        val settings = bundle.settings
+        val progress = bundle.progress
+        val prayerLog = bundle.prayerLog
         val tz = TimeZone.getTimeZone(settings.cachedTimeZoneId)
         val dayKey = (nowMs + tz.getOffset(nowMs)) / 86_400_000L
         val prevSchedule = cachedSchedule
@@ -192,6 +207,8 @@ class HomeViewModel @Inject constructor(
         val elapsed = (nowMs - intervalStartMs).coerceIn(0L, totalInterval)
         val progressFraction = (elapsed.toFloat() / totalInterval.toFloat()).coerceIn(0f, 1f)
 
+        val streakDays = toolsRepository.computePrayerStreak(bundle.allPrayerLogs, cachedTodayIso)
+
         HomeUiState(
             settings = settings,
             schedule = schedule,
@@ -206,6 +223,8 @@ class HomeViewModel @Inject constructor(
             readingProgress = progress,
             todayIso = cachedTodayIso,
             todayPrayerLog = prayerLog,
+            prayerStreakDays = streakDays,
+            memorizedAyahCount = bundle.memorizedCount,
             hasLocationPermission = locationProvider.hasLocationPermission(),
             locationRationaleDismissed = dismissed,
             isRefreshingLocation = refreshing,

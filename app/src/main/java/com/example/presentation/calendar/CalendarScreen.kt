@@ -1,5 +1,7 @@
 package com.example.presentation.calendar
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -138,7 +140,11 @@ fun CalendarScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             IconButton(onClick = { viewModel.prevMonth() }) {
-                                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, contentDescription = null)
+                                Icon(
+                                    Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+                                    contentDescription = null,
+                                    tint = ext.textPrimary,
+                                )
                             }
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
@@ -155,10 +161,18 @@ fun CalendarScreen(
                             }
                             Row {
                                 IconButton(onClick = { viewModel.jumpToToday() }) {
-                                    Icon(Icons.Rounded.Today, contentDescription = stringResource(R.string.today_badge))
+                                    Icon(
+                                        Icons.Rounded.Today,
+                                        contentDescription = stringResource(R.string.today_badge),
+                                        tint = ext.textPrimary,
+                                    )
                                 }
                                 IconButton(onClick = { viewModel.nextMonth() }) {
-                                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
+                                    Icon(
+                                        Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                        contentDescription = null,
+                                        tint = ext.textPrimary,
+                                    )
                                 }
                             }
                         }
@@ -210,28 +224,33 @@ fun CalendarScreen(
                                         DigitFormatter.formatNumber(cell.hijriDate.day, useBnDigits)
                                     }
 
+                                    val cellBg by animateColorAsState(
+                                        targetValue = when {
+                                            cell.isToday -> ext.goldContainer
+                                            isSelected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
+                                            else -> Color.Transparent
+                                        },
+                                        animationSpec = tween(180),
+                                        label = "cal_bg",
+                                    )
+                                    val cellBorder by animateColorAsState(
+                                        targetValue = when {
+                                            cell.isToday -> ext.goldAccent
+                                            isSelected -> ext.glassHighlightBorder
+                                            else -> Color.Transparent
+                                        },
+                                        animationSpec = tween(180),
+                                        label = "cal_border",
+                                    )
+
                                     Box(
                                         modifier = Modifier
                                             .weight(1f)
                                             .aspectRatio(0.95f)
                                             .clip(RoundedCornerShape(12.dp))
-                                            .background(
-                                                when {
-                                                    cell.isToday -> ext.goldContainer
-                                                    isSelected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
-                                                    else -> Color.Transparent
-                                                }
-                                            )
-                                            .then(
-                                                if (isSelected || cell.isToday) {
-                                                    Modifier.border(
-                                                        1.dp,
-                                                        if (cell.isToday) ext.goldAccent else ext.glassBorder,
-                                                        RoundedCornerShape(12.dp),
-                                                    )
-                                                } else Modifier
-                                            )
-                                            .alpha(if (cell.isCurrentMonth) 1f else 0.35f)
+                                            .background(cellBg)
+                                            .border(1.dp, cellBorder, RoundedCornerShape(12.dp))
+                                            .alpha(if (cell.isCurrentMonth) 1f else 0.50f)
                                             .clickable { viewModel.selectDay(cell) }
                                             .padding(3.dp),
                                         contentAlignment = Alignment.Center,

@@ -151,6 +151,8 @@
     <string name="tool_duas_desc">Morning, evening, prayer &amp; sleep duas</string>
     <string name="tool_tracker">Prayer Tracker</string>
     <string name="tool_tracker_desc">Daily 5 prayers &amp; weekly overview</string>
+    <string name="tool_memorizer">Quran Memorizer</string>
+    <string name="tool_memorizer_desc">Hifz progress, recall test &amp; repetition</string>
 
     <!-- Qibla -->
     <string name="qibla_title">Qibla Compass</string>
@@ -259,6 +261,34 @@
     <string name="tracker_today_progress">Today\'s Prayers</string>
     <string name="tracker_weekly_overview">Last 7 Days Overview</string>
     <string name="tracker_completed_of">%1$s / %2$s Completed</string>
+    <string name="tracker_streak_days">%1$s day streak</string>
+    <string name="tracker_weekly_rate">%1$s%% weekly</string>
+    <string name="tracker_all_done_msg">MashaAllah! All 5 daily prayers completed</string>
+
+    <!-- Quran Memorizer -->
+    <string name="memorizer_title">Quran Memorizer</string>
+    <string name="memorizer_subtitle">Memorize &amp; self-test ayah by ayah</string>
+    <string name="memorizer_overall_progress">Overall Hifz Progress</string>
+    <string name="memorizer_stat_memorized">Memorized</string>
+    <string name="memorizer_stat_learning">Learning</string>
+    <string name="memorizer_stat_surahs">Surahs Done</string>
+    <string name="memorizer_filter_all">All</string>
+    <string name="memorizer_filter_in_progress">In Progress</string>
+    <string name="memorizer_filter_completed">Completed</string>
+    <string name="memorizer_empty_filter">No surahs in this category yet. Pick any surah from \"All\" to begin memorizing.</string>
+    <string name="memorizer_reset_title">Reset Surah Progress?</string>
+    <string name="memorizer_reset_desc">This clears saved memorization and repeat counts for %1$s.</string>
+    <string name="memorizer_reset_confirm">Reset</string>
+    <string name="memorizer_badge_memorized">Memorized</string>
+    <string name="memorizer_badge_learning">Learning</string>
+    <string name="memorizer_recall_hidden_title">Memory Recall Mode Active</string>
+    <string name="memorizer_recall_hidden_hint">Recite from memory, then tap to reveal</string>
+    <string name="memorizer_reveal_arabic">Reveal</string>
+    <string name="memorizer_hide_arabic">Hide Text</string>
+    <string name="memorizer_repeat_count">Repeat: %1$s</string>
+    <string name="memorizer_mark_memorized">Memorized</string>
+    <string name="memorizer_prev_ayah">Previous</string>
+    <string name="memorizer_next_ayah">Next</string>
 
     <!-- Settings & Permissions & About -->
     <string name="settings_title">Settings</string>
@@ -321,6 +351,7 @@
 
     <!-- About Screen -->
     <string name="about_title">About Noor</string>
+    <string name="about_version_label">Version %1$s</string>
     <string name="about_privacy_title">100% Offline &amp; Private</string>
     <string name="about_privacy_desc">Noor contains zero ads, zero analytics, and zero logins. Prayer times, Al-Quran, Hijri calendar, Qibla, calculators, and Duas work completely offline. Internet is only used if you choose to download Surah audio recitations.</string>
     <string name="about_sources_title">Verified Sources &amp; Credits</string>

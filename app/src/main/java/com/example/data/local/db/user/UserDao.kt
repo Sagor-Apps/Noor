@@ -46,6 +46,9 @@ interface UserDao {
     fun observePrayerLogsForDates(dateIsos: List<String>): Flow<List<PrayerLogEntity>>
 
     @Query("SELECT * FROM prayer_logs ORDER BY date_iso DESC")
+    fun observeAllPrayerLogs(): Flow<List<PrayerLogEntity>>
+
+    @Query("SELECT * FROM prayer_logs ORDER BY date_iso DESC")
     suspend fun getAllPrayerLogsOnce(): List<PrayerLogEntity>
 
     @Query("SELECT * FROM bookmarks ORDER BY created_at DESC")
@@ -56,4 +59,23 @@ interface UserDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertPrayerLog(log: PrayerLogEntity)
+
+    // Quran Memorizer (Hifz)
+    @Query("SELECT * FROM memorized_ayahs ORDER BY surah_number ASC, ayah_number ASC")
+    fun observeAllMemorizedAyahs(): Flow<List<MemorizedAyahEntity>>
+
+    @Query("SELECT * FROM memorized_ayahs WHERE surah_number = :surahNumber ORDER BY ayah_number ASC")
+    fun observeMemorizedForSurah(surahNumber: Int): Flow<List<MemorizedAyahEntity>>
+
+    @Query("SELECT * FROM memorized_ayahs ORDER BY surah_number ASC, ayah_number ASC")
+    suspend fun getAllMemorizedOnce(): List<MemorizedAyahEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertMemorizedAyah(item: MemorizedAyahEntity)
+
+    @Query("DELETE FROM memorized_ayahs WHERE surah_number = :surahNumber AND ayah_number = :ayahNumber")
+    suspend fun deleteMemorizedAyah(surahNumber: Int, ayahNumber: Int)
+
+    @Query("DELETE FROM memorized_ayahs WHERE surah_number = :surahNumber")
+    suspend fun deleteMemorizedForSurah(surahNumber: Int)
 }

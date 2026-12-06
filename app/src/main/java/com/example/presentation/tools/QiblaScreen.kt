@@ -88,10 +88,10 @@ fun QiblaScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(stringResource(R.string.qibla_title)) },
+            title = { Text(stringResource(R.string.qibla_title), color = ext.textPrimary) },
             navigationIcon = {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("qibla_back_button")) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action))
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action), tint = ext.textPrimary)
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),

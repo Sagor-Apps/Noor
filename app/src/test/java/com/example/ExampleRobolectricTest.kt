@@ -2,8 +2,10 @@ package com.example
 
 import android.content.Context
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -76,14 +78,40 @@ class ExampleRobolectricTest {
         composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         composeRule.waitForIdle()
 
+        // Open Quran Memorizer from Home card and test Surah Studio
+        composeRule.onNodeWithTag("home_memorizer_card").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("memorizer_surah_1").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("memorizer_surah_1").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("memorizer_recall_toggle").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("memorizer_recall_toggle").performScrollTo().performClick()
+        composeRule.onNodeWithTag("memorizer_mark_memorized").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("memorizer_studio_back").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("memorizer_back_button").performClick()
+        composeRule.waitForIdle()
+
         // Remaining bottom tabs
         composeRule.onNodeWithTag("nav_quran").performClick()
         composeRule.waitForIdle()
+        composeRule.onNodeWithTag("quran_memorizer_card").assertExists()
 
         composeRule.onNodeWithTag("nav_calendar").performClick()
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("nav_tools").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("tools_grid").performScrollToIndex(9)
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("tool_card_tracker").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("tracker_back_button").performClick()
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("nav_settings").performClick()

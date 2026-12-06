@@ -9,6 +9,7 @@ import com.example.data.local.db.quran.JuzSummaryRow
 import com.example.data.local.db.quran.QuranDao
 import com.example.data.local.db.quran.SurahEntity
 import com.example.data.local.db.user.BookmarkEntity
+import com.example.data.local.db.user.MemorizedAyahEntity
 import com.example.data.local.db.user.PrayerLogEntity
 import com.example.data.local.db.user.ReadingProgressEntity
 import com.example.data.local.db.user.TasbihHistoryEntity
@@ -24,6 +25,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -139,6 +143,37 @@ class QuranRepository @Inject constructor(
             )
         )
     }
+
+    // Quran Memorizer (Hifz)
+    fun observeAllMemorizedAyahs(): Flow<List<MemorizedAyahEntity>> = userDao.observeAllMemorizedAyahs()
+
+    fun observeMemorizedForSurah(surahNumber: Int): Flow<List<MemorizedAyahEntity>> =
+        userDao.observeMemorizedForSurah(surahNumber)
+
+    suspend fun setAyahMemorizationStatus(
+        surahNumber: Int,
+        ayahNumber: Int,
+        status: Int,
+        repetitions: Int = 1,
+    ) {
+        userDao.upsertMemorizedAyah(
+            MemorizedAyahEntity(
+                surahNumber = surahNumber,
+                ayahNumber = ayahNumber,
+                status = status,
+                repetitions = repetitions.coerceAtLeast(1),
+                updatedAt = System.currentTimeMillis(),
+            )
+        )
+    }
+
+    suspend fun clearAyahMemorization(surahNumber: Int, ayahNumber: Int) {
+        userDao.deleteMemorizedAyah(surahNumber, ayahNumber)
+    }
+
+    suspend fun resetSurahMemorization(surahNumber: Int) {
+        userDao.deleteMemorizedForSurah(surahNumber)
+    }
 }
 
 @Singleton
@@ -167,6 +202,8 @@ class ToolsRepository @Inject constructor(
     fun observePrayerLog(dateIso: String): Flow<PrayerLogEntity> =
         userDao.observePrayerLog(dateIso).map { it ?: PrayerLogEntity(dateIso = dateIso) }
 
+    fun observeAllPrayerLogs(): Flow<List<PrayerLogEntity>> = userDao.observeAllPrayerLogs()
+
     fun observeWeeklyPrayerLogs(dateIsos: List<String>): Flow<Map<String, PrayerLogEntity>> =
         userDao.observePrayerLogsForDates(dateIsos).map { list ->
             list.associateBy { it.dateIso }
@@ -183,15 +220,41 @@ class ToolsRepository @Inject constructor(
         }
         userDao.upsertPrayerLog(updated)
     }
+
+    fun computePrayerStreak(logs: List<PrayerLogEntity>, todayIso: String): Int {
+        if (logs.isEmpty() || todayIso.isBlank()) return 0
+        val completedDates = logs.filter {
+            it.fajr && it.dhuhr && it.asr && it.maghrib && it.isha
+        }.map { it.dateIso }.toHashSet()
+        if (completedDates.isEmpty()) return 0
+
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
+        val cal = Calendar.getInstance()
+        val parsedToday = runCatching { fmt.parse(todayIso) }.getOrNull() ?: return 0
+        cal.time = parsedToday
+
+        // If today isn't 5/5 yet, allow streak to continue from yesterday.
+        if (!completedDates.contains(todayIso)) {
+            cal.add(Calendar.DAY_OF_YEAR, -1)
+        }
+
+        var streak = 0
+        while (completedDates.contains(fmt.format(cal.time))) {
+            streak++
+            cal.add(Calendar.DAY_OF_YEAR, -1)
+        }
+        return streak
+    }
 }
 
 @Serializable
 data class LocalBackupPayload(
-    val version: Int = 1,
+    val version: Int = 2,
     val settings: AppSettings,
     val bookmarks: List<BackupBookmark> = emptyList(),
     val prayerLogs: List<BackupPrayerLog> = emptyList(),
     val tasbihHistory: List<BackupTasbih> = emptyList(),
+    val memorizedAyahs: List<BackupMemorizedAyah> = emptyList(),
 )
 
 @Serializable
@@ -221,6 +284,15 @@ data class BackupTasbih(
     val timestamp: Long,
 )
 
+@Serializable
+data class BackupMemorizedAyah(
+    val surahNumber: Int,
+    val ayahNumber: Int,
+    val status: Int,
+    val repetitions: Int,
+    val updatedAt: Long,
+)
+
 @Singleton
 class BackupRepository @Inject constructor(
     private val settingsDataStore: SettingsDataStore,
@@ -239,9 +311,12 @@ class BackupRepository @Inject constructor(
         val tasbih = userDao.getAllTasbihOnce().map {
             BackupTasbih(it.dhikrLabel, it.count, it.target, it.timestamp)
         }
+        val memorized = userDao.getAllMemorizedOnce().map {
+            BackupMemorizedAyah(it.surahNumber, it.ayahNumber, it.status, it.repetitions, it.updatedAt)
+        }
         return json.encodeToString(
             LocalBackupPayload.serializer(),
-            LocalBackupPayload(1, settings, bookmarks, logs, tasbih),
+            LocalBackupPayload(2, settings, bookmarks, logs, tasbih, memorized),
         )
     }
 
@@ -271,6 +346,17 @@ class BackupRepository @Inject constructor(
                     count = it.count,
                     target = it.target,
                     timestamp = it.timestamp,
+                )
+            )
+        }
+        payload.memorizedAyahs.forEach {
+            userDao.upsertMemorizedAyah(
+                MemorizedAyahEntity(
+                    surahNumber = it.surahNumber,
+                    ayahNumber = it.ayahNumber,
+                    status = it.status,
+                    repetitions = it.repetitions,
+                    updatedAt = it.updatedAt,
                 )
             )
         }

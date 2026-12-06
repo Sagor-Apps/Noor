@@ -321,3 +321,81 @@ fun PermissionRationaleCard(
         }
     }
 }
+
+/**
+ * Smooth, gradient-filled animated progress bar with pill track and optional label/percentage row.
+ */
+@Composable
+fun NoorAnimatedProgressBar(
+    progress: Float,
+    modifier: Modifier = Modifier,
+    height: Dp = 8.dp,
+    startColor: Color? = null,
+    endColor: Color? = null,
+    trackColor: Color? = null,
+    label: String? = null,
+    trailingText: String? = null,
+) {
+    val ext = NoorThemeTokens.colors
+    val clamped = progress.coerceIn(0f, 1f)
+    val animatedProgress by animateFloatAsState(
+        targetValue = clamped,
+        animationSpec = androidx.compose.animation.core.tween(
+            durationMillis = 480,
+            easing = androidx.compose.animation.core.FastOutSlowInEasing,
+        ),
+        label = "noor_progress_bar",
+    )
+    val activeStart = startColor ?: ext.accentBlue
+    val activeEnd = endColor ?: ext.trackerGreen
+    val resolvedTrack = trackColor ?: ext.dividerColor.copy(alpha = 0.55f)
+    val fillBrush = remember(activeStart, activeEnd) {
+        Brush.horizontalGradient(colors = listOf(activeStart, activeEnd))
+    }
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        if (label != null || trailingText != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (label != null) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = ext.textSecondary,
+                    )
+                }
+                if (trailingText != null) {
+                    Text(
+                        text = trailingText,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = activeEnd,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(height)
+                .clip(CircleShape)
+                .background(resolvedTrack),
+        ) {
+            if (animatedProgress > 0.005f) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(animatedProgress)
+                        .height(height)
+                        .clip(CircleShape)
+                        .background(fillBrush),
+                )
+            }
+        }
+    }
+}

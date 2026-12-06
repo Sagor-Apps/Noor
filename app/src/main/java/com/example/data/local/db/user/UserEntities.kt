@@ -75,3 +75,20 @@ data class PrayerLogEntity(
     @ColumnInfo(name = "isha")
     val isha: Boolean = false,
 )
+
+@Entity(
+    tableName = "memorized_ayahs",
+    primaryKeys = ["surah_number", "ayah_number"],
+)
+data class MemorizedAyahEntity(
+    @ColumnInfo(name = "surah_number")
+    val surahNumber: Int,
+    @ColumnInfo(name = "ayah_number")
+    val ayahNumber: Int,
+    @ColumnInfo(name = "status")
+    val status: Int = 2, // 1 = learning, 2 = memorized
+    @ColumnInfo(name = "repetitions")
+    val repetitions: Int = 1,
+    @ColumnInfo(name = "updated_at")
+    val updatedAt: Long = System.currentTimeMillis(),
+)

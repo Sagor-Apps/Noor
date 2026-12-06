@@ -35,7 +35,7 @@ val DarkBgBottom = Color(0xFF141E2B)
 val DarkSurface = Color(0xFF1B2636)
 val DarkTileSurface = Color(0xFF232F40)
 val DarkTextPrimary = Color(0xFFF3F6FA)
-val DarkTextSecondary = Color(0xFF93A3B8)
+val DarkTextSecondary = Color(0xFFAAB8CC)
 
 // Semantic Colors
 val MakruhCrimson = Color(0xFFD9534F)

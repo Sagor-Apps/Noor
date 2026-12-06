@@ -136,10 +136,10 @@ class NoorCalendarPrayerWidget : GlanceAppWidget() {
         eventLine: String,
         locationLabel: String,
     ) {
-        val bgColor = ColorProvider(Color(0xFF072E28))
-        val goldColor = ColorProvider(Color(0xFFE8C468))
-        val textWhite = ColorProvider(Color(0xFFF3F8F6))
-        val textMuted = ColorProvider(Color(0xFFB5CEC7))
+        val bgColor = ColorProvider(Color(0xFF141E2B))
+        val goldColor = ColorProvider(Color(0xFF5E9ED6))
+        val textWhite = ColorProvider(Color(0xFFF3F6FA))
+        val textMuted = ColorProvider(Color(0xFFAAB8CC))
 
         Column(
             modifier = GlanceModifier

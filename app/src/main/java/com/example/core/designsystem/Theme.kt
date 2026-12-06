@@ -2,6 +2,7 @@ package com.example.core.designsystem
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
@@ -32,8 +33,17 @@ private val NoorLightColorScheme = lightColorScheme(
     onSurface = LightTextPrimary,
     surfaceVariant = Color(0xFFE7EFF8),
     onSurfaceVariant = LightTextSecondary,
+    surfaceDim = Color(0xFFDCE6F2),
+    surfaceBright = Color(0xFFFFFFFF),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF7FAFE),
+    surfaceContainer = Color(0xFFEEF4FB),
+    surfaceContainerHigh = Color(0xFFE5EEF8),
+    surfaceContainerHighest = Color(0xFFDCE7F4),
     outline = Color(0xFFB6C8DC),
+    outlineVariant = Color(0xFFD1DFEE),
     error = MakruhCrimson,
+    onError = Color.White,
 )
 
 private val NoorDarkColorScheme = darkColorScheme(
@@ -53,8 +63,17 @@ private val NoorDarkColorScheme = darkColorScheme(
     onSurface = DarkTextPrimary,
     surfaceVariant = DarkTileSurface,
     onSurfaceVariant = DarkTextSecondary,
-    outline = Color(0xFF334358),
+    surfaceDim = Color(0xFF0B121C),
+    surfaceBright = Color(0xFF283548),
+    surfaceContainerLowest = Color(0xFF0C141F),
+    surfaceContainerLow = Color(0xFF141E2B),
+    surfaceContainer = Color(0xFF1B2636),
+    surfaceContainerHigh = Color(0xFF232F40),
+    surfaceContainerHighest = Color(0xFF2B394E),
+    outline = Color(0xFF42546B),
+    outlineVariant = Color(0xFF2C3A4E),
     error = MakruhSoftDark,
+    onError = Color(0xFF2B0B0A),
 )
 
 private val NoorShapes = Shapes(
@@ -96,7 +115,10 @@ fun NoorTheme(
             colorScheme = colorScheme,
             typography = typography,
             shapes = NoorShapes,
-            content = content,
-        )
+        ) {
+            CompositionLocalProvider(LocalContentColor provides colorScheme.onBackground) {
+                content()
+            }
+        }
     }
 }

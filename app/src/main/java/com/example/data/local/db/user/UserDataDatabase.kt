@@ -9,8 +9,9 @@ import androidx.room.RoomDatabase
         ReadingProgressEntity::class,
         TasbihHistoryEntity::class,
         PrayerLogEntity::class,
+        MemorizedAyahEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class UserDataDatabase : RoomDatabase() {

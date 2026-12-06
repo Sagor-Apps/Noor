@@ -81,15 +81,15 @@ fun PrayerTimesScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(stringResource(R.string.prayer_times_title)) },
+            title = { Text(stringResource(R.string.prayer_times_title), color = ext.textPrimary) },
             navigationIcon = {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("prayer_back_button")) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action))
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action), tint = ext.textPrimary)
                 }
             },
             actions = {
                 IconButton(onClick = { viewModel.refreshGpsLocation() }) {
-                    Icon(Icons.Rounded.MyLocation, contentDescription = stringResource(R.string.settings_refresh_gps))
+                    Icon(Icons.Rounded.MyLocation, contentDescription = stringResource(R.string.settings_refresh_gps), tint = ext.textPrimary)
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),

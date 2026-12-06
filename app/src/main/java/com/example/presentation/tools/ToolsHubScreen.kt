@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material.icons.rounded.AccountBalance
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Favorite
@@ -60,10 +61,12 @@ fun ToolsHubScreen(
     onOpenFitrah: () -> Unit,
     onOpenDuas: () -> Unit,
     onOpenTracker: () -> Unit,
+    onOpenMemorizer: () -> Unit = {},
 ) {
     val ext = NoorThemeTokens.colors
     val tools = listOf(
         ToolEntry("prayer_times", R.string.tool_prayer_times, R.string.tool_prayer_times_desc, Icons.Rounded.AccessTime, onOpenPrayerSchedule),
+        ToolEntry("memorizer", R.string.tool_memorizer, R.string.tool_memorizer_desc, Icons.Rounded.AutoAwesome, onOpenMemorizer),
         ToolEntry("qibla", R.string.tool_qibla, R.string.tool_qibla_desc, Icons.Rounded.Explore, onOpenQibla),
         ToolEntry("tasbih", R.string.tool_tasbih, R.string.tool_tasbih_desc, Icons.Rounded.TouchApp, onOpenTasbih),
         ToolEntry("duas", R.string.tool_duas, R.string.tool_duas_desc, Icons.Rounded.Favorite, onOpenDuas),
@@ -81,7 +84,8 @@ fun ToolsHubScreen(
             columns = GridCells.Adaptive(minSize = 156.dp),
             modifier = Modifier
                 .widthIn(max = 680.dp)
-                .fillMaxSize(),
+                .fillMaxSize()
+                .testTag("tools_grid"),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

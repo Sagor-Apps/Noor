@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.BuildConfig
 import com.example.R
 import com.example.core.designsystem.GlassCard
 import com.example.core.designsystem.GoldBadge
@@ -306,7 +307,7 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(stringResource(R.string.settings_bangla_digits), style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(R.string.settings_bangla_digits), style = MaterialTheme.typography.bodyMedium, color = ext.textPrimary)
                             Switch(
                                 checked = s.useBanglaDigits,
                                 onCheckedChange = viewModel::setUseBanglaDigits,
@@ -329,10 +330,10 @@ fun SettingsScreen(
                             }
                         }
 
-                        Text("${stringResource(R.string.arabic_font_size)}: ${s.arabicFontSizeSp.toInt()}sp", style = MaterialTheme.typography.bodySmall)
+                        Text("${stringResource(R.string.arabic_font_size)}: ${s.arabicFontSizeSp.toInt()}sp", style = MaterialTheme.typography.bodySmall, color = ext.textSecondary)
                         Slider(value = s.arabicFontSizeSp, onValueChange = viewModel::setArabicFontSize, valueRange = 20f..42f)
 
-                        Text("${stringResource(R.string.translation_font_size)}: ${s.translationFontSizeSp.toInt()}sp", style = MaterialTheme.typography.bodySmall)
+                        Text("${stringResource(R.string.translation_font_size)}: ${s.translationFontSizeSp.toInt()}sp", style = MaterialTheme.typography.bodySmall, color = ext.textSecondary)
                         Slider(value = s.translationFontSizeSp, onValueChange = viewModel::setTranslationFontSize, valueRange = 12f..22f)
                     }
                 }
@@ -350,7 +351,7 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(stringResource(R.string.settings_select_city), style = MaterialTheme.typography.titleSmall)
+                                Text(stringResource(R.string.settings_select_city), style = MaterialTheme.typography.titleSmall, color = ext.textPrimary)
                                 Text(
                                     text = if (isBn) s.cachedLocationNameBn else s.cachedLocationNameEn,
                                     style = MaterialTheme.typography.bodySmall,
@@ -370,7 +371,7 @@ fun SettingsScreen(
                                     Icon(Icons.Rounded.MyLocation, contentDescription = stringResource(R.string.settings_refresh_gps), tint = ext.goldAccent)
                                 }
                                 IconButton(onClick = { showCityDialog = true }) {
-                                    Icon(Icons.Rounded.LocationOn, contentDescription = stringResource(R.string.settings_select_city))
+                                    Icon(Icons.Rounded.LocationOn, contentDescription = stringResource(R.string.settings_select_city), tint = ext.textPrimary)
                                 }
                             }
                         }
@@ -386,13 +387,13 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(stringResource(R.string.settings_calc_method), style = MaterialTheme.typography.titleSmall)
+                                Text(stringResource(R.string.settings_calc_method), style = MaterialTheme.typography.titleSmall, color = ext.textPrimary)
                                 Text(calculationMethodLabel(s.calculationMethod), style = MaterialTheme.typography.bodySmall, color = ext.textSecondary)
                             }
-                            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
+                            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = ext.textSecondary)
                         }
 
-                        Text(stringResource(R.string.settings_asr_method), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.settings_asr_method), style = MaterialTheme.typography.titleSmall, color = ext.textPrimary)
                         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                             listOf(
                                 AsrMethodOption.HANAFI to stringResource(R.string.asr_hanafi),
@@ -412,22 +413,22 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(stringResource(R.string.hijri_offset_label), style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(R.string.hijri_offset_label), style = MaterialTheme.typography.bodyMedium, color = ext.textPrimary)
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 IconButton(
                                     onClick = { viewModel.setHijriAdjustment((s.hijriAdjustmentDays - 1).coerceIn(-2, 2)) },
                                     enabled = s.hijriAdjustmentDays > -2,
-                                ) { Icon(Icons.Rounded.Remove, contentDescription = null) }
+                                ) { Icon(Icons.Rounded.Remove, contentDescription = null, tint = ext.textPrimary) }
                                 GoldBadge((if (s.hijriAdjustmentDays > 0) "+" else "") + DigitFormatter.formatNumber(s.hijriAdjustmentDays, useBnDigits))
                                 IconButton(
                                     onClick = { viewModel.setHijriAdjustment((s.hijriAdjustmentDays + 1).coerceIn(-2, 2)) },
                                     enabled = s.hijriAdjustmentDays < 2,
-                                ) { Icon(Icons.Rounded.Add, contentDescription = null) }
+                                ) { Icon(Icons.Rounded.Add, contentDescription = null, tint = ext.textPrimary) }
                             }
                         }
 
                         // Minute Adjustments (+/-)
-                        Text(stringResource(R.string.settings_minute_adjustments), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.settings_minute_adjustments), style = MaterialTheme.typography.titleSmall, color = ext.textPrimary)
                         PrayerName.entries.forEach { prayer ->
                             val currentAdj = s.adjustments.forPrayer(prayer)
                             Row(
@@ -435,10 +436,10 @@ fun SettingsScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(prayerLabel(prayer), style = MaterialTheme.typography.bodyMedium)
+                                Text(prayerLabel(prayer), style = MaterialTheme.typography.bodyMedium, color = ext.textPrimary)
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     IconButton(onClick = { viewModel.setPrayerAdjustment(prayer, currentAdj - 1) }) {
-                                        Icon(Icons.Rounded.Remove, contentDescription = null)
+                                        Icon(Icons.Rounded.Remove, contentDescription = null, tint = ext.textPrimary)
                                     }
                                     Text(
                                         text = (if (currentAdj > 0) "+" else "") + DigitFormatter.formatNumber(currentAdj, useBnDigits),
@@ -446,7 +447,7 @@ fun SettingsScreen(
                                         color = ext.goldAccent,
                                     )
                                     IconButton(onClick = { viewModel.setPrayerAdjustment(prayer, currentAdj + 1) }) {
-                                        Icon(Icons.Rounded.Add, contentDescription = null)
+                                        Icon(Icons.Rounded.Add, contentDescription = null, tint = ext.textPrimary)
                                     }
                                 }
                             }
@@ -507,10 +508,10 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column {
-                                Text(stringResource(R.string.settings_adhan_sound), style = MaterialTheme.typography.titleSmall)
+                                Text(stringResource(R.string.settings_adhan_sound), style = MaterialTheme.typography.titleSmall, color = ext.textPrimary)
                                 Text(adhanSoundLabel(s.adhanSound), style = MaterialTheme.typography.bodySmall, color = ext.goldAccent)
                             }
-                            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
+                            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = ext.textSecondary)
                         }
 
                         Row(
@@ -521,6 +522,7 @@ fun SettingsScreen(
                             Text(
                                 text = stringResource(R.string.settings_silent_reminder),
                                 style = MaterialTheme.typography.bodyMedium,
+                                color = ext.textPrimary,
                                 modifier = Modifier.weight(1f),
                             )
                             Switch(checked = s.silentModeReminder, onCheckedChange = viewModel::setSilentModeReminder)
@@ -610,9 +612,16 @@ fun SettingsScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.Info, contentDescription = null, tint = ext.goldAccent)
                             Spacer(modifier = Modifier.width(12.dp))
-                            Text(stringResource(R.string.settings_about), style = MaterialTheme.typography.titleMedium)
+                            Column {
+                                Text(stringResource(R.string.settings_about), style = MaterialTheme.typography.titleMedium, color = ext.textPrimary)
+                                Text(
+                                    text = stringResource(R.string.about_version_label, BuildConfig.VERSION_NAME),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = ext.textSecondary,
+                                )
+                            }
                         }
-                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
+                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = ext.textSecondary)
                     }
                 }
             }
@@ -635,10 +644,10 @@ fun AboutScreen(
     val ext = NoorThemeTokens.colors
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(stringResource(R.string.about_title)) },
+            title = { Text(stringResource(R.string.about_title), color = ext.textPrimary) },
             navigationIcon = {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("about_back_button")) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action))
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.close_action), tint = ext.textPrimary)
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -654,10 +663,17 @@ fun AboutScreen(
                 item {
                     GlassCard(cornerRadius = 24.dp, highlighted = true, modifier = Modifier.fillMaxWidth()) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Rounded.VerifiedUser, contentDescription = null, tint = ext.goldAccent)
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(stringResource(R.string.about_privacy_title), style = MaterialTheme.typography.titleMedium, color = ext.goldAccent)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Rounded.VerifiedUser, contentDescription = null, tint = ext.goldAccent)
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(stringResource(R.string.about_privacy_title), style = MaterialTheme.typography.titleMedium, color = ext.goldAccent)
+                                }
+                                GoldBadge(text = stringResource(R.string.about_version_label, BuildConfig.VERSION_NAME))
                             }
                             Text(stringResource(R.string.about_privacy_desc), style = MaterialTheme.typography.bodyMedium, color = ext.textPrimary)
                         }

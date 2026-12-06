@@ -25,7 +25,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.HorizontalDivider
@@ -79,6 +81,7 @@ fun HomeScreen(
     onOpenMirath: () -> Unit = {},
     onOpenCalendar: () -> Unit = {},
     onOpenTracker: () -> Unit = {},
+    onOpenMemorizer: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val ext = NoorThemeTokens.colors
@@ -451,6 +454,8 @@ fun HomeScreen(
                         onTogglePrayer = viewModel::togglePrayerTracked,
                         onOpenFullTracker = onOpenTracker,
                         completedFormatted = completedFormatted,
+                        streakDays = state.prayerStreakDays,
+                        streakBadgeText = DigitFormatter.formatNumber(state.prayerStreakDays, useBnDigits),
                     )
 
                     GlassCard(
@@ -532,6 +537,69 @@ fun HomeScreen(
                                     )
                                 }
                             }
+                        }
+                    }
+
+                    GlassCard(
+                        cornerRadius = 18.dp,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+                        onClick = onOpenMemorizer,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("home_memorizer_card"),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = ext.trackerGreen.copy(alpha = 0.16f),
+                                    modifier = Modifier.size(42.dp),
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.AutoAwesome,
+                                            contentDescription = null,
+                                            tint = ext.trackerDotGlow,
+                                            modifier = Modifier.size(20.dp),
+                                        )
+                                    }
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.memorizer_title),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = ext.textPrimary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    val memorizedFormatted = DigitFormatter.formatNumber(state.memorizedAyahCount, useBnDigits)
+                                    Text(
+                                        text = if (state.memorizedAyahCount > 0) {
+                                            "$memorizedFormatted ${stringResource(R.string.memorizer_stat_memorized)} • ${stringResource(R.string.memorizer_subtitle)}"
+                                        } else {
+                                            stringResource(R.string.memorizer_subtitle)
+                                        },
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = ext.textSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                contentDescription = stringResource(R.string.memorizer_title),
+                                tint = ext.textSecondary,
+                                modifier = Modifier.size(22.dp),
+                            )
                         }
                     }
                 }
