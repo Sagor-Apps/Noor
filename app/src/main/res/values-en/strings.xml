@@ -264,11 +264,37 @@
     <string name="tracker_streak_days">%1$s day streak</string>
     <string name="tracker_weekly_rate">%1$s%% weekly</string>
     <string name="tracker_all_done_msg">MashaAllah! All 5 daily prayers completed</string>
+    <string name="tracker_history">History</string>
+    <string name="tracker_overall">Overall</string>
+    <string name="tracker_streak_label">Streak</string>
+    <string name="tracker_longest_label">Longest</string>
+    <string name="tracker_perfect_days_label">Perfect Days</string>
+    <string name="tracker_done_label">Done</string>
+    <string name="tracker_missed_label">Missed</string>
+    <string name="tracker_days_label">Days</string>
+    <string name="tracker_perfect_label">Perfect</string>
+    <string name="tracker_expand">Expand</string>
+    <string name="tracker_collapse">Collapse</string>
+    <string name="tracker_mark_all">Mark All</string>
+    <string name="tracker_prayer_breakdown">Prayer Consistency</string>
 
     <!-- Quran Memorizer -->
     <string name="memorizer_title">Quran Memorizer</string>
     <string name="memorizer_subtitle">Memorize &amp; self-test ayah by ayah</string>
     <string name="memorizer_overall_progress">Overall Hifz Progress</string>
+    <string name="memorizer_hifz_progress">Hifz Progress</string>
+    <string name="memorizer_surah_hifz">Surah Hifz</string>
+    <string name="memorizer_juz_hifz">Juz Hifz</string>
+    <string name="memorizer_ayah_hifz">Ayah Hifz</string>
+    <string name="memorizer_tab_surah">Surah</string>
+    <string name="memorizer_tab_juz">Juz</string>
+    <string name="memorizer_tab_ayah">Ayah</string>
+    <string name="memorizer_ayah_memorized_ratio">Ayah Memorized: %1$s/%2$s</string>
+    <string name="memorizer_last_opened">Last Opened</string>
+    <string name="memorizer_never">Never</string>
+    <string name="memorizer_today">Today</string>
+    <string name="memorizer_search_ayah_hint">Search Ayah (Arabic, Bangla, English)...</string>
+    <string name="memorizer_open_studio">Practice Studio</string>
     <string name="memorizer_stat_memorized">Memorized</string>
     <string name="memorizer_stat_learning">Learning</string>
     <string name="memorizer_stat_surahs">Surahs Done</string>

@@ -323,7 +323,7 @@ fun PermissionRationaleCard(
 }
 
 /**
- * Smooth, gradient-filled animated progress bar with pill track and optional label/percentage row.
+ * Smooth, gradient-filled animated progress bar with pill track, luminous sheen, and optional label/percentage row.
  */
 @Composable
 fun NoorAnimatedProgressBar(
@@ -340,9 +340,9 @@ fun NoorAnimatedProgressBar(
     val clamped = progress.coerceIn(0f, 1f)
     val animatedProgress by animateFloatAsState(
         targetValue = clamped,
-        animationSpec = androidx.compose.animation.core.tween(
-            durationMillis = 480,
-            easing = androidx.compose.animation.core.FastOutSlowInEasing,
+        animationSpec = androidx.compose.animation.core.spring(
+            dampingRatio = 0.85f,
+            stiffness = androidx.compose.animation.core.Spring.StiffnessLow,
         ),
         label = "noor_progress_bar",
     )
@@ -386,6 +386,7 @@ fun NoorAnimatedProgressBar(
                 .height(height)
                 .clip(CircleShape)
                 .background(resolvedTrack),
+            contentAlignment = Alignment.CenterStart,
         ) {
             if (animatedProgress > 0.005f) {
                 Box(
@@ -394,8 +395,96 @@ fun NoorAnimatedProgressBar(
                         .height(height)
                         .clip(CircleShape)
                         .background(fillBrush),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height((height * 0.42f).coerceAtLeast(1.5.dp))
+                            .align(Alignment.TopStart)
+                            .background(
+                                Brush.horizontalGradient(
+                                    colors = listOf(
+                                        Color.White.copy(alpha = 0.08f),
+                                        Color.White.copy(alpha = 0.34f),
+                                        Color.White.copy(alpha = 0.14f),
+                                    ),
+                                ),
+                            ),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Smooth animated circular progress ring with rounded caps and optional gradient sweep.
+ */
+@Composable
+fun NoorCircularProgressRing(
+    progress: Float,
+    modifier: Modifier = Modifier,
+    size: Dp = 56.dp,
+    strokeWidth: Dp = 5.5.dp,
+    startColor: Color? = null,
+    endColor: Color? = null,
+    trackColor: Color? = null,
+    centerContent: @Composable BoxScope.() -> Unit = {},
+) {
+    val ext = NoorThemeTokens.colors
+    val animatedProgress by animateFloatAsState(
+        targetValue = progress.coerceIn(0f, 1f),
+        animationSpec = androidx.compose.animation.core.spring(
+            dampingRatio = 0.85f,
+            stiffness = androidx.compose.animation.core.Spring.StiffnessLow,
+        ),
+        label = "noor_circular_ring",
+    )
+    val resolvedStart = startColor ?: ext.accentBlue
+    val resolvedEnd = endColor ?: ext.trackerGreen
+    val resolvedTrack = trackColor ?: ext.dividerColor.copy(alpha = 0.65f)
+    val sweepBrush = remember(resolvedStart, resolvedEnd) {
+        Brush.sweepGradient(
+            colors = listOf(resolvedStart, resolvedEnd, resolvedStart),
+        )
+    }
+
+    Box(
+        modifier = modifier.size(size),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+            val strokePx = strokeWidth.toPx()
+            val inset = strokePx / 2f
+            val arcSize = androidx.compose.ui.geometry.Size(
+                this.size.width - strokePx,
+                this.size.height - strokePx,
+            )
+            val topLeft = Offset(inset, inset)
+
+            drawArc(
+                color = resolvedTrack,
+                startAngle = -90f,
+                sweepAngle = 360f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokePx, cap = androidx.compose.ui.graphics.StrokeCap.Round),
+            )
+
+            val activeSweep = 360f * animatedProgress
+            if (activeSweep > 0.5f) {
+                drawArc(
+                    brush = sweepBrush,
+                    startAngle = -90f,
+                    sweepAngle = activeSweep,
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = arcSize,
+                    style = Stroke(width = strokePx, cap = androidx.compose.ui.graphics.StrokeCap.Round),
                 )
             }
         }
+        centerContent()
     }
 }

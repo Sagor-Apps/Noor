@@ -4,6 +4,12 @@ import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -281,12 +288,29 @@ fun HomeScreen(
                                         color = ext.textPrimary,
                                     )
                                     val dotColor = if (isCurrentObligatory) ext.trackerDotGlow else ext.accentBlue
+                                    val pulseTransition = rememberInfiniteTransition(label = "live_dot_pulse")
+                                    val dotHaloScale by pulseTransition.animateFloat(
+                                        initialValue = 0.85f,
+                                        targetValue = 1.45f,
+                                        animationSpec = infiniteRepeatable(
+                                            animation = tween(durationMillis = 1500, easing = FastOutSlowInEasing),
+                                            repeatMode = RepeatMode.Reverse,
+                                        ),
+                                        label = "live_dot_halo_scale",
+                                    )
                                     Box(
-                                        modifier = Modifier
-                                            .size(14.dp)
-                                            .background(dotColor.copy(alpha = 0.24f), CircleShape),
+                                        modifier = Modifier.size(16.dp),
                                         contentAlignment = Alignment.Center,
                                     ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(14.dp)
+                                                .graphicsLayer {
+                                                    scaleX = dotHaloScale
+                                                    scaleY = dotHaloScale
+                                                }
+                                                .background(dotColor.copy(alpha = 0.24f), CircleShape),
+                                        )
                                         Box(
                                             modifier = Modifier
                                                 .size(8.dp)

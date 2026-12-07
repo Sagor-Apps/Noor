@@ -24,6 +24,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -72,6 +74,7 @@ class SettingsDataStore @Inject constructor(
         val SELECTED_RECITER = stringPreferencesKey("selected_reciter")
         val ZAKAT_GOLD_PRICE = doublePreferencesKey("zakat_gold_price")
         val ZAKAT_SILVER_PRICE = doublePreferencesKey("zakat_silver_price")
+        val MEMORIZER_LAST_OPENED = stringPreferencesKey("memorizer_last_opened")
     }
 
     val settingsFlow: Flow<AppSettings> = context.noorDataStore.data.map { prefs ->
@@ -124,6 +127,23 @@ class SettingsDataStore @Inject constructor(
             zakatGoldPricePerGram = prefs[Keys.ZAKAT_GOLD_PRICE] ?: 12500.0,
             zakatSilverPricePerGram = prefs[Keys.ZAKAT_SILVER_PRICE] ?: 190.0,
         )
+    }
+
+    val memorizerLastOpenedFlow: Flow<Map<Int, Long>> = context.noorDataStore.data.map { prefs ->
+        val raw = prefs[Keys.MEMORIZER_LAST_OPENED] ?: return@map emptyMap()
+        runCatching {
+            Json.decodeFromString<Map<Int, Long>>(raw)
+        }.getOrDefault(emptyMap())
+    }
+
+    suspend fun recordMemorizerSurahOpened(surahNumber: Int, timestampMillis: Long = System.currentTimeMillis()) {
+        context.noorDataStore.edit { prefs ->
+            val current = prefs[Keys.MEMORIZER_LAST_OPENED]?.let { raw ->
+                runCatching { Json.decodeFromString<Map<Int, Long>>(raw) }.getOrNull()
+            }.orEmpty().toMutableMap()
+            current[surahNumber] = timestampMillis
+            prefs[Keys.MEMORIZER_LAST_OPENED] = Json.encodeToString(current)
+        }
     }
 
     suspend fun getCurrent(): AppSettings = settingsFlow.first()

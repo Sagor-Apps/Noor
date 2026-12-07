@@ -2,8 +2,13 @@ package com.example.presentation.home
 
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -30,6 +35,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -91,33 +97,83 @@ fun PrayerCountdownGauge(
     val ext = NoorThemeTokens.colors
     val animatedProgress by animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
-        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        animationSpec = spring(
+            dampingRatio = 0.85f,
+            stiffness = Spring.StiffnessLow,
+        ),
         label = "prayer_gauge_progress",
     )
-    val trackColor = ext.dividerColor.copy(alpha = 0.85f)
+    val pulseTransition = rememberInfiniteTransition(label = "countdown_pulse")
+    val knobPulse by pulseTransition.animateFloat(
+        initialValue = 0.85f,
+        targetValue = 1.25f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1600, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "knob_pulse_scale",
+    )
+    val trackColor = ext.dividerColor.copy(alpha = 0.72f)
     val knobColor = if (ext.isDark) Color.White else ext.accentBlue
+    val glowColor = if (ext.isDark) ext.accentBlue.copy(alpha = 0.34f) else ext.trackerGreen.copy(alpha = 0.24f)
     val arcBrush = remember(ext) {
-        Brush.linearGradient(
+        Brush.sweepGradient(
             colors = if (ext.isDark) {
-                listOf(ext.accentBlue, Color.White)
+                listOf(ext.accentBlue, ext.trackerDotGlow, Color.White, ext.accentBlue)
             } else {
-                listOf(ext.accentBlue, ext.trackerGreen)
+                listOf(ext.accentBlue, ext.trackerGreen, ext.accentBlue)
             },
         )
     }
 
     Box(
-        modifier = modifier.size(138.dp),
+        modifier = modifier.size(144.dp),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
-            val strokePx = 4.6.dp.toPx()
-            val inset = 9.dp.toPx()
+            val strokePx = 5.4.dp.toPx()
+            val inset = 10.dp.toPx()
             val arcSize = Size(size.width - inset * 2f, size.height - inset * 2f)
             val topLeft = Offset(inset, inset)
             val startAngle = 130f
             val totalSweep = 280f
+            val center = Offset(size.width / 2f, size.height / 2f)
+            val radius = arcSize.width / 2f
 
+            // Subtle inner dial guide ring
+            drawCircle(
+                color = trackColor.copy(alpha = 0.22f),
+                radius = radius - 10.dp.toPx(),
+                center = center,
+                style = Stroke(width = 1.dp.toPx()),
+            )
+
+            // Crisp micro-tick marks along the arc
+            val tickCount = 28
+            for (i in 0..tickCount) {
+                val frac = i.toFloat() / tickCount.toFloat()
+                val angleRad = Math.toRadians((startAngle + totalSweep * frac).toDouble())
+                val isMajor = i % 7 == 0
+                val rOuter = radius + strokePx * 0.85f
+                val rInner = rOuter - if (isMajor) 4.dp.toPx() else 2.dp.toPx()
+                val sx = center.x + (rInner * cos(angleRad)).toFloat()
+                val sy = center.y + (rInner * sin(angleRad)).toFloat()
+                val ex = center.x + (rOuter * cos(angleRad)).toFloat()
+                val ey = center.y + (rOuter * sin(angleRad)).toFloat()
+                drawLine(
+                    color = if (frac <= animatedProgress) {
+                        ext.accentBlue.copy(alpha = if (isMajor) 0.75f else 0.35f)
+                    } else {
+                        trackColor.copy(alpha = if (isMajor) 0.55f else 0.25f)
+                    },
+                    start = Offset(sx, sy),
+                    end = Offset(ex, ey),
+                    strokeWidth = if (isMajor) 1.6.dp.toPx() else 1.dp.toPx(),
+                    cap = StrokeCap.Round,
+                )
+            }
+
+            // Base arc track
             drawArc(
                 color = trackColor,
                 startAngle = startAngle,
@@ -130,6 +186,17 @@ fun PrayerCountdownGauge(
 
             val activeSweep = totalSweep * animatedProgress
             if (activeSweep > 0.5f) {
+                // Soft ambient outer glow arc
+                drawArc(
+                    color = glowColor,
+                    startAngle = startAngle,
+                    sweepAngle = activeSweep,
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = arcSize,
+                    style = Stroke(width = strokePx * 2.2f, cap = StrokeCap.Round),
+                )
+                // Main luminous gradient arc
                 drawArc(
                     brush = arcBrush,
                     startAngle = startAngle,
@@ -142,19 +209,23 @@ fun PrayerCountdownGauge(
             }
 
             val endAngleRad = Math.toRadians((startAngle + activeSweep).toDouble())
-            val radius = arcSize.width / 2f
-            val cx = size.width / 2f + (radius * cos(endAngleRad)).toFloat()
-            val cy = size.height / 2f + (radius * sin(endAngleRad)).toFloat()
+            val cx = center.x + (radius * cos(endAngleRad)).toFloat()
+            val cy = center.y + (radius * sin(endAngleRad)).toFloat()
             val knobCenter = Offset(cx, cy)
 
             drawCircle(
-                color = knobColor.copy(alpha = 0.28f),
-                radius = 8.5.dp.toPx(),
+                color = knobColor.copy(alpha = 0.24f),
+                radius = 9.dp.toPx() * knobPulse,
                 center = knobCenter,
             )
             drawCircle(
                 color = knobColor,
                 radius = 5.dp.toPx(),
+                center = knobCenter,
+            )
+            drawCircle(
+                color = ext.trackerGreen,
+                radius = 2.dp.toPx(),
                 center = knobCenter,
             )
         }
@@ -419,18 +490,18 @@ fun HomePrayerTrackerSection(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Text(
-                                text = label,
-                                fontSize = if (label.length >= 6) 9.5.sp else 11.sp,
-                                lineHeight = 13.sp,
-                                fontWeight = if (checked) FontWeight.SemiBold else FontWeight.Medium,
-                                color = if (checked) Color.White else ext.textSecondary,
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Clip,
-                            )
-                            Spacer(modifier = Modifier.width(2.dp))
                             if (checked) {
+                                Text(
+                                    text = label,
+                                    fontSize = if (label.length >= 6) 9.5.sp else 11.sp,
+                                    lineHeight = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color.White,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Clip,
+                                )
+                                Spacer(modifier = Modifier.width(2.dp))
                                 Box(
                                     modifier = Modifier
                                         .size(18.dp)
@@ -452,7 +523,26 @@ fun HomePrayerTrackerSection(
                                 Box(
                                     modifier = Modifier
                                         .size(18.dp)
-                                        .border(1.2.dp, ext.trackerUncheckedBorder, CircleShape),
+                                        .background(ext.textSecondary.copy(alpha = 0.2f), CircleShape),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Close,
+                                        contentDescription = null,
+                                        tint = ext.textPrimary.copy(alpha = 0.78f),
+                                        modifier = Modifier.size(11.dp),
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(2.dp))
+                                Text(
+                                    text = label,
+                                    fontSize = if (label.length >= 6) 9.5.sp else 11.sp,
+                                    lineHeight = 13.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = ext.textSecondary,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Clip,
                                 )
                             }
                         }

@@ -3,6 +3,7 @@ package com.example.data.repository
 import com.example.data.local.cities.OfflineCitiesRepository
 import com.example.data.local.datastore.SettingsDataStore
 import com.example.data.local.db.quran.AyahEntity
+import com.example.data.local.db.quran.AyahJuzMapping
 import com.example.data.local.db.quran.DuaDao
 import com.example.data.local.db.quran.DuaEntity
 import com.example.data.local.db.quran.JuzSummaryRow
@@ -106,6 +107,7 @@ class QuranRepository @Inject constructor(
     fun observeJuzSummaries(): Flow<List<JuzSummaryRow>> = quranDao.observeJuzSummaries()
     fun observeAyahsBySurah(surahNumber: Int): Flow<List<AyahEntity>> = quranDao.observeAyahsBySurah(surahNumber)
     fun observeAyahsByJuz(juzNumber: Int): Flow<List<AyahEntity>> = quranDao.observeAyahsByJuz(juzNumber)
+    suspend fun getAyahJuzMappings(): List<AyahJuzMapping> = quranDao.getAyahJuzMappings()
     suspend fun getSurah(surahNumber: Int): SurahEntity? = quranDao.getSurah(surahNumber)
     suspend fun searchAyahs(query: String): List<AyahEntity> = quranDao.searchAyahs(query.trim())
 
@@ -221,29 +223,73 @@ class ToolsRepository @Inject constructor(
         userDao.upsertPrayerLog(updated)
     }
 
+    suspend fun markAllPrayersForDate(dateIso: String) {
+        userDao.upsertPrayerLog(
+            PrayerLogEntity(
+                dateIso = dateIso,
+                fajr = true,
+                dhuhr = true,
+                asr = true,
+                maghrib = true,
+                isha = true,
+            )
+        )
+    }
+
     fun computePrayerStreak(logs: List<PrayerLogEntity>, todayIso: String): Int {
         if (logs.isEmpty() || todayIso.isBlank()) return 0
-        val completedDates = logs.filter {
-            it.fajr && it.dhuhr && it.asr && it.maghrib && it.isha
+        val activeDates = logs.filter {
+            it.fajr || it.dhuhr || it.asr || it.maghrib || it.isha
         }.map { it.dateIso }.toHashSet()
-        if (completedDates.isEmpty()) return 0
+        if (activeDates.isEmpty()) return 0
 
         val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
         val cal = Calendar.getInstance()
         val parsedToday = runCatching { fmt.parse(todayIso) }.getOrNull() ?: return 0
         cal.time = parsedToday
 
-        // If today isn't 5/5 yet, allow streak to continue from yesterday.
-        if (!completedDates.contains(todayIso)) {
+        // Allow streak from yesterday if today hasn't been logged yet
+        if (!activeDates.contains(todayIso)) {
             cal.add(Calendar.DAY_OF_YEAR, -1)
         }
 
         var streak = 0
-        while (completedDates.contains(fmt.format(cal.time))) {
+        while (activeDates.contains(fmt.format(cal.time))) {
             streak++
             cal.add(Calendar.DAY_OF_YEAR, -1)
         }
         return streak
+    }
+
+    fun computeLongestPrayerStreak(logs: List<PrayerLogEntity>): Int {
+        val activeDates = logs.filter {
+            it.fajr || it.dhuhr || it.asr || it.maghrib || it.isha
+        }.map { it.dateIso }.sorted()
+        if (activeDates.isEmpty()) return 0
+
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
+        var best = 1
+        var current = 1
+        for (i in 1 until activeDates.size) {
+            val prev = runCatching { fmt.parse(activeDates[i - 1]) }.getOrNull()
+            val curr = runCatching { fmt.parse(activeDates[i]) }.getOrNull()
+            val isConsecutive = if (prev != null && curr != null) {
+                val cal = Calendar.getInstance().apply {
+                    time = prev
+                    add(Calendar.DAY_OF_YEAR, 1)
+                }
+                fmt.format(cal.time) == activeDates[i]
+            } else {
+                false
+            }
+            if (isConsecutive) {
+                current++
+                if (current > best) best = current
+            } else {
+                current = 1
+            }
+        }
+        return best
     }
 }
 

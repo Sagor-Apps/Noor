@@ -1,7 +1,14 @@
 package com.example.presentation.calendar
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -131,7 +138,9 @@ fun CalendarScreen(
                 GlassCard(
                     cornerRadius = 24.dp,
                     contentPadding = PaddingValues(14.dp),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animateContentSize(animationSpec = spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow)),
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(
@@ -201,12 +210,20 @@ fun CalendarScreen(
                         }
 
                         // 6-row grid
-                        val rows = state.dayCells.chunked(7)
-                        rows.forEach { week ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
+                        AnimatedContent(
+                            targetState = Pair(state.displayMonthTitle, state.mode),
+                            transitionSpec = {
+                                fadeIn(tween(200)).togetherWith(fadeOut(tween(150)))
+                            },
+                            label = "calendar_month_transition",
+                        ) { _ ->
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                val rows = state.dayCells.chunked(7)
+                                rows.forEach { week ->
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    ) {
                                 week.forEach { cell ->
                                     val isSelected = state.selectedCell?.let {
                                         it.gregorianYear == cell.gregorianYear &&
@@ -282,6 +299,8 @@ fun CalendarScreen(
                             }
                         }
                     }
+                }
+            }
                 }
             }
 

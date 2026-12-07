@@ -264,11 +264,37 @@
     <string name="tracker_streak_days">%1$s দিন স্ট্রিক</string>
     <string name="tracker_weekly_rate">সাপ্তাহিক %1$s%%</string>
     <string name="tracker_all_done_msg">মাশাআল্লাহ! আজকের ৫ ওয়াক্ত সম্পন্ন হয়েছে</string>
+    <string name="tracker_history">ইতিহাস</string>
+    <string name="tracker_overall">সর্বমোট</string>
+    <string name="tracker_streak_label">ধারাবাহিকতা</string>
+    <string name="tracker_longest_label">সর্বোচ্চ</string>
+    <string name="tracker_perfect_days_label">পূর্ণ দিন</string>
+    <string name="tracker_done_label">আদায়</string>
+    <string name="tracker_missed_label">কাজা</string>
+    <string name="tracker_days_label">দিন</string>
+    <string name="tracker_perfect_label">পূর্ণ</string>
+    <string name="tracker_expand">বিস্তারিত</string>
+    <string name="tracker_collapse">সংক্ষিপ্ত</string>
+    <string name="tracker_mark_all">সব সম্পন্ন</string>
+    <string name="tracker_prayer_breakdown">ওয়াক্ত অনুযায়ী ধারাবাহিকতা</string>
 
     <!-- Quran Memorizer -->
     <string name="memorizer_title">কুরআন হিফজ (মুখস্থ)</string>
     <string name="memorizer_subtitle">আয়াত অনুযায়ী মুখস্থ ও অনুশীলন</string>
     <string name="memorizer_overall_progress">সামগ্রিক হিফজ অগ্রগতি</string>
+    <string name="memorizer_hifz_progress">হিফজ অগ্রগতি</string>
+    <string name="memorizer_surah_hifz">সূরা হিফজ</string>
+    <string name="memorizer_juz_hifz">পারা হিফজ</string>
+    <string name="memorizer_ayah_hifz">আয়াত হিফজ</string>
+    <string name="memorizer_tab_surah">সূরা</string>
+    <string name="memorizer_tab_juz">পারা</string>
+    <string name="memorizer_tab_ayah">আয়াত</string>
+    <string name="memorizer_ayah_memorized_ratio">আয়াত মুখস্থ: %1$s/%2$s</string>
+    <string name="memorizer_last_opened">সর্বশেষ পাঠ</string>
+    <string name="memorizer_never">কখনো না</string>
+    <string name="memorizer_today">আজ</string>
+    <string name="memorizer_search_ayah_hint">আয়াত খুঁজুন (আরবি, বাংলা, ইংরেজি)...</string>
+    <string name="memorizer_open_studio">অনুশীলন স্টুডিও</string>
     <string name="memorizer_stat_memorized">মুখস্থ</string>
     <string name="memorizer_stat_learning">চলমান</string>
     <string name="memorizer_stat_surahs">সম্পূর্ণ সূরা</string>

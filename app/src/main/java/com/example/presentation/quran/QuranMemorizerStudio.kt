@@ -5,6 +5,8 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -102,14 +104,26 @@ fun QuranMemorizerStudio(
 ) {
     val ext = NoorThemeTokens.colors
     val view = LocalView.current
-    val surah = state.activeSurah ?: return
+    val surah = state.activeSurah
+    val activeJuz = state.activeJuzNumber
+    if (surah == null && activeJuz == null) return
+
     val isBn = state.settings.language == AppLanguage.BANGLA
     val useBnDigits = state.settings.useBanglaDigits
-    val surahTitle = if (isBn) surah.nameBangla else surah.nameTranslit
+    val studioTitle = when {
+        surah != null -> if (isBn) surah.nameBangla else surah.nameTranslit
+        activeJuz != null -> "${stringResource(R.string.juz_short)} ${DigitFormatter.formatNumber(activeJuz, useBnDigits)}"
+        else -> ""
+    }
+    val totalInScope = surah?.ayahCount ?: state.activeAyahs.size.coerceAtLeast(1)
+    val memorizedInScope = state.activeAyahs.count { ayah ->
+        state.activeAyahStatusMap[ayah.surahNumber to ayah.ayahNumber]?.status == 2
+    }
+    val scopeProgress = (memorizedInScope.toFloat() / totalInScope.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+
     val ayah = state.activeAyahs.getOrNull(state.activeAyahIndex)
-    val ayahEntityStatus = ayah?.let { state.activeSurahStatusMap[it.ayahNumber] }
-    val memorizedInSurah = state.activeSurahStatusMap.values.count { it.status == 2 }
-    val surahProgress = (memorizedInSurah.toFloat() / surah.ayahCount.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+    val ayahEntityStatus = ayah?.let { state.activeAyahStatusMap[it.surahNumber to it.ayahNumber] }
+    val activeAyahSurah = ayah?.let { state.allSurahsByNumber[it.surahNumber] } ?: surah
     val rowListState = rememberLazyListState()
     var showResetDialog by remember { mutableStateOf(false) }
 
@@ -119,11 +133,11 @@ fun QuranMemorizerStudio(
         }
     }
 
-    if (showResetDialog) {
+    if (showResetDialog && surah != null) {
         AlertDialog(
             onDismissRequest = { showResetDialog = false },
             title = { Text(stringResource(R.string.memorizer_reset_title)) },
-            text = { Text(stringResource(R.string.memorizer_reset_desc, surahTitle)) },
+            text = { Text(stringResource(R.string.memorizer_reset_desc, studioTitle)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -146,9 +160,9 @@ fun QuranMemorizerStudio(
         TopAppBar(
             title = {
                 Column {
-                    Text(surahTitle, maxLines = 1, color = ext.textPrimary)
+                    Text(studioTitle, maxLines = 1, color = ext.textPrimary, fontWeight = FontWeight.Bold)
                     Text(
-                        text = "${DigitFormatter.formatNumber(memorizedInSurah, useBnDigits)} / ${DigitFormatter.formatNumber(surah.ayahCount, useBnDigits)} ${stringResource(R.string.memorizer_stat_memorized)}",
+                        text = "${DigitFormatter.formatNumber(memorizedInScope, useBnDigits)} / ${DigitFormatter.formatNumber(totalInScope, useBnDigits)} ${stringResource(R.string.memorizer_stat_memorized)}",
                         style = MaterialTheme.typography.labelSmall,
                         color = ext.textSecondary,
                     )
@@ -171,12 +185,14 @@ fun QuranMemorizerStudio(
                         tint = if (state.showTranslationInStudio) ext.goldAccent else ext.textSecondary,
                     )
                 }
-                IconButton(onClick = { showResetDialog = true }) {
-                    Icon(
-                        Icons.Rounded.Refresh,
-                        contentDescription = stringResource(R.string.memorizer_reset_title),
-                        tint = ext.textSecondary,
-                    )
+                if (surah != null) {
+                    IconButton(onClick = { showResetDialog = true }) {
+                        Icon(
+                            Icons.Rounded.Refresh,
+                            contentDescription = stringResource(R.string.memorizer_reset_title),
+                            tint = ext.textSecondary,
+                        )
+                    }
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -192,7 +208,7 @@ fun QuranMemorizerStudio(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 NoorAnimatedProgressBar(
-                    progress = surahProgress,
+                    progress = scopeProgress,
                     height = 7.dp,
                     startColor = ext.accentBlue,
                     endColor = ext.trackerGreen,
@@ -206,7 +222,7 @@ fun QuranMemorizerStudio(
                 ) {
                     itemsIndexed(state.activeAyahs, key = { _, item -> item.id }) { idx, item ->
                         val isCurrent = idx == state.activeAyahIndex
-                        val status = state.activeSurahStatusMap[item.ayahNumber]?.status ?: 0
+                        val status = state.activeAyahStatusMap[item.surahNumber to item.ayahNumber]?.status ?: 0
                         val chipBg = when {
                             isCurrent -> ext.accentBlue
                             status == 2 -> ext.trackerGreen.copy(alpha = 0.24f)
@@ -218,6 +234,11 @@ fun QuranMemorizerStudio(
                             status == 2 -> ext.trackerDotGlow
                             status == 1 -> ext.goldAccent
                             else -> ext.textSecondary
+                        }
+                        val chipLabel = if (activeJuz != null) {
+                            "${DigitFormatter.formatNumber(item.surahNumber, useBnDigits)}:${DigitFormatter.formatNumber(item.ayahNumber, useBnDigits)}"
+                        } else {
+                            DigitFormatter.formatNumber(item.ayahNumber, useBnDigits)
                         }
                         Surface(
                             shape = CircleShape,
@@ -233,7 +254,7 @@ fun QuranMemorizerStudio(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    text = DigitFormatter.formatNumber(item.ayahNumber, useBnDigits),
+                                    text = chipLabel,
                                     style = MaterialTheme.typography.labelMedium,
                                     color = chipTextColor,
                                     fontWeight = FontWeight.Bold,
@@ -252,8 +273,9 @@ fun QuranMemorizerStudio(
                     val isMemorized = ayahEntityStatus?.status == 2
                     val isLearning = ayahEntityStatus?.status == 1
                     val reps = ayahEntityStatus?.repetitions ?: 0
-                    val isThisPlaying = state.playback.activeSurahNumber == surah.number && state.playback.isPlaying
-                    val isThisBuffering = state.playback.activeSurahNumber == surah.number && state.playback.isBuffering
+                    val playingSurahNum = activeAyahSurah?.number ?: ayah.surahNumber
+                    val isThisPlaying = state.playback.activeSurahNumber == playingSurahNum && state.playback.isPlaying
+                    val isThisBuffering = state.playback.activeSurahNumber == playingSurahNum && state.playback.isBuffering
 
                     GlassCard(
                         cornerRadius = 26.dp,
@@ -266,8 +288,14 @@ fun QuranMemorizerStudio(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
+                                val badgePrefix = if (activeJuz != null && activeAyahSurah != null) {
+                                    val sName = if (isBn) activeAyahSurah.nameBangla else activeAyahSurah.nameTranslit
+                                    "$sName • "
+                                } else {
+                                    ""
+                                }
                                 GoldBadge(
-                                    text = "${stringResource(R.string.ayah_short)} ${DigitFormatter.formatNumber(ayah.ayahNumber, useBnDigits)}",
+                                    text = "$badgePrefix${stringResource(R.string.ayah_short)} ${DigitFormatter.formatNumber(ayah.ayahNumber, useBnDigits)}",
                                 )
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
@@ -293,12 +321,13 @@ fun QuranMemorizerStudio(
                             }
 
                             AnimatedContent(
-                                targetState = Pair(ayah.ayahNumber, state.hideArabicRecall),
+                                targetState = Triple(ayah.surahNumber, ayah.ayahNumber, state.hideArabicRecall),
                                 transitionSpec = {
-                                    fadeIn(tween(220)).togetherWith(fadeOut(tween(160)))
+                                    (fadeIn(tween(240)) + slideInHorizontally(tween(220)) { it / 12 })
+                                        .togetherWith(fadeOut(tween(160)) + slideOutHorizontally(tween(160)) { -it / 12 })
                                 },
                                 label = "hifz_ayah_reveal",
-                            ) { (_, masked) ->
+                            ) { (_, _, masked) ->
                                 if (masked) {
                                     Surface(
                                         shape = RoundedCornerShape(18.dp),
@@ -381,7 +410,7 @@ fun QuranMemorizerStudio(
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
                                         text = stringResource(
-                                            if (state.hideArabicRecall) R.string.memorizer_reveal_arabic else R.string.memorizer_hide_arabic
+                                            if (state.hideArabicRecall) R.string.memorizer_reveal_arabic else R.string.memorizer_hide_arabic,
                                         ),
                                         maxLines = 1,
                                     )

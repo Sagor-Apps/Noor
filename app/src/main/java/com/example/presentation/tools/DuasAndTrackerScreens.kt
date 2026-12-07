@@ -32,10 +32,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.LocalFireDepartment
-import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -44,6 +42,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -246,26 +245,50 @@ fun PrayerTrackerScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val ext = NoorThemeTokens.colors
     val useBnDigits = state.settings.useBanglaDigits
-    val view = LocalView.current
 
-    val fivePrayers = listOf(
-        PrayerName.FAJR to state.todayLog.fajr,
-        PrayerName.DHUHR to state.todayLog.dhuhr,
-        PrayerName.ASR to state.todayLog.asr,
-        PrayerName.MAGHRIB to state.todayLog.maghrib,
-        PrayerName.ISHA to state.todayLog.isha,
-    )
-    val completedToday = fivePrayers.count { it.second }
+    if (state.showHistorySheet) {
+        PrayerTrackerHistorySheet(
+            state = state,
+            useBnDigits = useBnDigits,
+            onDismiss = { viewModel.setHistorySheetVisible(false) },
+        )
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(stringResource(R.string.tracker_title), color = ext.textPrimary) },
+            title = {
+                Text(
+                    text = stringResource(R.string.tracker_title),
+                    color = ext.textPrimary,
+                    fontWeight = FontWeight.Bold,
+                )
+            },
             navigationIcon = {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("tracker_back_button")) {
                     Icon(
                         Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = stringResource(R.string.close_action),
                         tint = ext.textPrimary,
+                    )
+                }
+            },
+            actions = {
+                TextButton(
+                    onClick = { viewModel.setHistorySheetVisible(true) },
+                    modifier = Modifier.testTag("tracker_history_button"),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.BarChart,
+                        contentDescription = null,
+                        tint = ext.iconLightTint,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = stringResource(R.string.tracker_history),
+                        color = ext.iconLightTint,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
                     )
                 }
             },
@@ -276,212 +299,39 @@ fun PrayerTrackerScreen(
             LazyColumn(
                 modifier = Modifier
                     .widthIn(max = 640.dp)
-                    .fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                    .fillMaxSize()
+                    .testTag("tracker_list"),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                item {
-                    GlassCard(cornerRadius = 24.dp, highlighted = true, modifier = Modifier.fillMaxWidth()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    stringResource(R.string.tracker_today_progress),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = ext.textPrimary,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                GoldBadge(
-                                    text = stringResource(
-                                        R.string.tracker_completed_of,
-                                        DigitFormatter.formatNumber(completedToday, useBnDigits),
-                                        DigitFormatter.formatNumber(5, useBnDigits),
-                                    ),
-                                )
-                            }
-
-                            NoorAnimatedProgressBar(
-                                progress = completedToday / 5f,
-                                height = 9.dp,
-                                startColor = ext.accentBlue,
-                                endColor = ext.trackerGreen,
-                            )
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                Surface(
-                                    shape = RoundedCornerShape(14.dp),
-                                    color = ext.trackerGreen.copy(alpha = 0.14f),
-                                    modifier = Modifier.weight(1f),
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.LocalFireDepartment,
-                                            contentDescription = null,
-                                            tint = ext.trackerDotGlow,
-                                            modifier = Modifier.size(18.dp),
-                                        )
-                                        Text(
-                                            text = stringResource(
-                                                R.string.tracker_streak_days,
-                                                DigitFormatter.formatNumber(state.streakDays, useBnDigits),
-                                            ),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = ext.textPrimary,
-                                            fontWeight = FontWeight.SemiBold,
-                                        )
-                                    }
-                                }
-                                Surface(
-                                    shape = RoundedCornerShape(14.dp),
-                                    color = ext.goldContainer,
-                                    modifier = Modifier.weight(1f),
-                                ) {
-                                    Box(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Text(
-                                            text = stringResource(
-                                                R.string.tracker_weekly_rate,
-                                                DigitFormatter.formatNumber(state.weeklyPercent, useBnDigits),
-                                            ),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = ext.onGoldContainer,
-                                            fontWeight = FontWeight.SemiBold,
-                                        )
-                                    }
-                                }
-                            }
-
-                            AnimatedVisibility(visible = completedToday == 5) {
-                                Text(
-                                    text = stringResource(R.string.tracker_all_done_msg),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = ext.trackerDotGlow,
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                            }
-                        }
-                    }
-                }
-
-                items(fivePrayers.size) { index ->
-                    val (prayer, done) = fivePrayers[index]
-                    val checkScale by animateFloatAsState(
-                        targetValue = if (done) 1.08f else 1f,
-                        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-                        label = "prayer_check_bounce_${prayer.name}",
+                item(key = "tracker_summary") {
+                    PrayerTrackerSummaryCard(
+                        state = state,
+                        useBnDigits = useBnDigits,
                     )
-                    GlassCard(
-                        cornerRadius = 20.dp,
-                        highlighted = done,
-                        onClick = {
-                            view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-                            viewModel.togglePrayer(prayer)
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("tracker_prayer_${prayer.name}"),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = prayerLabel(prayer),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = ext.textPrimary,
-                                fontWeight = if (done) FontWeight.Bold else FontWeight.Medium,
-                            )
-                            Icon(
-                                imageVector = if (done) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
-                                contentDescription = null,
-                                tint = if (done) ext.trackerGreen else ext.textSecondary,
-                                modifier = Modifier
-                                    .size(28.dp)
-                                    .graphicsLayer {
-                                        scaleX = checkScale
-                                        scaleY = checkScale
-                                    },
-                            )
-                        }
-                    }
                 }
 
-                item {
-                    Spacer(modifier = Modifier.height(6.dp))
-                    SectionHeader(title = stringResource(R.string.tracker_weekly_overview))
-                    Spacer(modifier = Modifier.height(8.dp))
-                    GlassCard(cornerRadius = 22.dp, modifier = Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = Alignment.Bottom,
-                        ) {
-                            state.weekly.forEachIndexed { idx, day ->
-                                val isToday = idx == state.weekly.lastIndex
-                                val barFraction by animateFloatAsState(
-                                    targetValue = (day.completedCount / 5f).coerceIn(0.06f, 1f),
-                                    animationSpec = tween(durationMillis = 450),
-                                    label = "weekly_bar_${day.dateIso}",
-                                )
-                                val barBrush = if (day.completedCount == 5) {
-                                    Brush.verticalGradient(listOf(ext.trackerDotGlow, ext.trackerGreen))
-                                } else {
-                                    Brush.verticalGradient(listOf(ext.accentBlue, ext.iconMidTint))
-                                }
-
-                                Column(
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                                ) {
-                                    Text(
-                                        text = DigitFormatter.formatNumber(day.completedCount, useBnDigits),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = if (day.completedCount == 5) ext.trackerDotGlow else ext.textPrimary,
-                                        fontWeight = FontWeight.Bold,
-                                    )
-                                    Box(
-                                        modifier = Modifier
-                                            .width(22.dp)
-                                            .height(78.dp)
-                                            .clip(RoundedCornerShape(12.dp))
-                                            .background(ext.dividerColor.copy(alpha = 0.45f)),
-                                        contentAlignment = Alignment.BottomCenter,
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .fillMaxHeight(barFraction)
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .background(barBrush),
-                                        )
-                                    }
-                                    Text(
-                                        text = day.dayLabel,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = if (isToday) ext.accentBlue else ext.textSecondary,
-                                        fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
-                                    )
-                                }
-                            }
-                        }
-                    }
+                item(key = "tracker_calendar") {
+                    PrayerTrackerCalendarCard(
+                        state = state,
+                        useBnDigits = useBnDigits,
+                        onSelectDate = viewModel::selectDate,
+                        onToggleExpand = viewModel::toggleCalendarExpanded,
+                        onPrevPeriod = viewModel::prevCalendarPeriod,
+                        onNextPeriod = viewModel::nextCalendarPeriod,
+                    )
                 }
-                item { Spacer(modifier = Modifier.height(14.dp)) }
+
+                item(key = "tracker_daily_pills") {
+                    PrayerTrackerDailyCard(
+                        state = state,
+                        useBnDigits = useBnDigits,
+                        onTogglePrayer = viewModel::togglePrayer,
+                        onMarkAll = viewModel::markAllForSelectedDate,
+                    )
+                }
+
+                item { Spacer(modifier = Modifier.height(16.dp)) }
             }
         }
     }

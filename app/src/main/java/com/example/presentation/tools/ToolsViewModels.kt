@@ -385,15 +385,49 @@ data class WeeklyDaySummary(
         get() = listOf(log.fajr, log.dhuhr, log.asr, log.maghrib, log.isha).count { it }
 }
 
+data class TrackerCalendarCell(
+    val dateIso: String,
+    val dayOfWeekShort: String,
+    val dayNumber: Int,
+    val completedCount: Int,
+    val isSelected: Boolean,
+    val isToday: Boolean,
+    val isFuture: Boolean,
+    val isCurrentMonth: Boolean,
+)
+
+data class PrayerBreakdownStat(
+    val prayer: PrayerName,
+    val doneCount: Int,
+    val totalDays: Int,
+) {
+    val ratio: Float
+        get() = if (totalDays <= 0) 0f else (doneCount.toFloat() / totalDays.toFloat()).coerceIn(0f, 1f)
+}
+
 data class PrayerTrackerUiState(
     val settings: AppSettings = AppSettings(),
     val todayIso: String = "",
-    val todayLog: PrayerLogEntity = PrayerLogEntity(""),
+    val selectedDateIso: String = "",
+    val selectedDateFormatted: String = "",
+    val selectedLog: PrayerLogEntity = PrayerLogEntity(""),
+    val weekStrip: List<TrackerCalendarCell> = emptyList(),
+    val monthGrid: List<TrackerCalendarCell> = emptyList(),
+    val isCalendarExpanded: Boolean = false,
+    val showHistorySheet: Boolean = false,
     val weekly: List<WeeklyDaySummary> = emptyList(),
+    val overallPercent: Int = 0,
     val streakDays: Int = 0,
-    val weeklyCompletedCount: Int = 0,
-    val weeklyPercent: Int = 0,
+    val longestStreakDays: Int = 0,
+    val perfectDaysCount: Int = 0,
+    val trackedDaysCount: Int = 0,
+    val totalDoneCount: Int = 0,
+    val totalMissedCount: Int = 0,
+    val prayerBreakdown: List<PrayerBreakdownStat> = emptyList(),
 )
+
+private fun PrayerLogEntity.countCompleted(): Int =
+    listOf(fajr, dhuhr, asr, maghrib, isha).count { it }
 
 @HiltViewModel
 class PrayerTrackerViewModel @Inject constructor(
@@ -402,54 +436,206 @@ class PrayerTrackerViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val isoFormat = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
+    private val todayIso: String = isoFormat.format(Date())
+
+    private val selectedDateIsoFlow = MutableStateFlow(todayIso)
+    private val anchorDateIsoFlow = MutableStateFlow(todayIso)
+    private val isExpandedFlow = MutableStateFlow(false)
+    private val showHistoryFlow = MutableStateFlow(false)
+
     private val last7Days: List<String> = (6 downTo 0).map { daysAgo ->
         val cal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -daysAgo) }
         isoFormat.format(cal.time)
     }
-    private val todayIso: String = last7Days.last()
 
     val uiState: StateFlow<PrayerTrackerUiState> = combine(
         settingsDataStore.settingsFlow,
-        toolsRepository.observeWeeklyPrayerLogs(last7Days),
+        selectedDateIsoFlow,
+        anchorDateIsoFlow,
+        isExpandedFlow,
+        showHistoryFlow,
         toolsRepository.observeAllPrayerLogs(),
-    ) { settings, logsMap, allLogs ->
+    ) { values ->
+        val settings = values[0] as AppSettings
+        val selectedIso = values[1] as String
+        val anchorIso = values[2] as String
+        val isExpanded = values[3] as Boolean
+        val showHistory = values[4] as Boolean
+        @Suppress("UNCHECKED_CAST")
+        val allLogs = values[5] as List<PrayerLogEntity>
+
         val locale = if (settings.language == com.example.domain.model.AppLanguage.BANGLA) {
             Locale.forLanguageTag("bn-BD")
         } else {
             Locale.ENGLISH
         }
         val dayFmt = SimpleDateFormat("EEE", locale)
+        val displayDateFmt = SimpleDateFormat("dd MMM yyyy", locale)
+        val logsByDate = allLogs.associateBy { it.dateIso }
+
+        val activeLogs = allLogs.filter { it.dateIso <= todayIso && it.countCompleted() > 0 }
+        val pastActiveLogs = activeLogs.filter { it.dateIso < todayIso }
+        val todayDone = (logsByDate[todayIso]?.countCompleted() ?: 0)
+        val totalDone = activeLogs.sumOf { it.countCompleted() }
+        val totalMissed = pastActiveLogs.sumOf { 5 - it.countCompleted() }
+        val trackedDays = activeLogs.size
+        val perfectDays = activeLogs.count { it.countCompleted() == 5 }
+
+        val denom = (pastActiveLogs.size * 5) + if (todayDone > 0 || activeLogs.isEmpty()) 5 else 0
+        val overallPct = if (denom > 0) ((totalDone * 100f) / denom).toInt().coerceIn(0, 100) else 0
+
+        val streak = toolsRepository.computePrayerStreak(allLogs, todayIso)
+        val longestStreak = maxOf(streak, toolsRepository.computeLongestPrayerStreak(allLogs))
+
         val weekly = last7Days.map { iso ->
-            val date = isoFormat.parse(iso) ?: Date()
-            val log = logsMap[iso] ?: PrayerLogEntity(dateIso = iso)
+            val date = runCatching { isoFormat.parse(iso) }.getOrNull() ?: Date()
             WeeklyDaySummary(
                 dateIso = iso,
                 dayLabel = dayFmt.format(date),
-                log = log,
+                log = logsByDate[iso] ?: PrayerLogEntity(dateIso = iso),
             )
         }
-        val weeklyTotal = weekly.sumOf { it.completedCount }
-        val weeklyPct = ((weeklyTotal * 100f) / 35f).toInt().coerceIn(0, 100)
-        val streak = toolsRepository.computePrayerStreak(allLogs, todayIso)
+
+        // Build 7-day horizontal strip starting from anchor date (or containing anchor)
+        val anchorDate = runCatching { isoFormat.parse(anchorIso) }.getOrNull() ?: Date()
+        val stripStartCal = Calendar.getInstance().apply {
+            time = anchorDate
+        }
+        val weekStrip = (0 until 7).map { offset ->
+            val cal = (stripStartCal.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, offset) }
+            val iso = isoFormat.format(cal.time)
+            TrackerCalendarCell(
+                dateIso = iso,
+                dayOfWeekShort = dayFmt.format(cal.time),
+                dayNumber = cal.get(Calendar.DAY_OF_MONTH),
+                completedCount = logsByDate[iso]?.countCompleted() ?: 0,
+                isSelected = iso == selectedIso,
+                isToday = iso == todayIso,
+                isFuture = iso > todayIso,
+                isCurrentMonth = true,
+            )
+        }
+
+        // Build full month grid for expanded calendar view
+        val monthCal = Calendar.getInstance().apply {
+            time = anchorDate
+            set(Calendar.DAY_OF_MONTH, 1)
+        }
+        val targetMonth = monthCal.get(Calendar.MONTH)
+        val leadingEmpty = monthCal.get(Calendar.DAY_OF_WEEK) - Calendar.SUNDAY
+        monthCal.add(Calendar.DAY_OF_YEAR, -leadingEmpty)
+        val monthGrid = (0 until 42).map {
+            val iso = isoFormat.format(monthCal.time)
+            val cell = TrackerCalendarCell(
+                dateIso = iso,
+                dayOfWeekShort = dayFmt.format(monthCal.time),
+                dayNumber = monthCal.get(Calendar.DAY_OF_MONTH),
+                completedCount = logsByDate[iso]?.countCompleted() ?: 0,
+                isSelected = iso == selectedIso,
+                isToday = iso == todayIso,
+                isFuture = iso > todayIso,
+                isCurrentMonth = monthCal.get(Calendar.MONTH) == targetMonth,
+            )
+            monthCal.add(Calendar.DAY_OF_YEAR, 1)
+            cell
+        }
+
+        val selectedDateObj = runCatching { isoFormat.parse(selectedIso) }.getOrNull() ?: Date()
+        val breakdownDays = trackedDays.coerceAtLeast(1)
+        val breakdown = listOf(
+            PrayerBreakdownStat(PrayerName.FAJR, activeLogs.count { it.fajr }, breakdownDays),
+            PrayerBreakdownStat(PrayerName.DHUHR, activeLogs.count { it.dhuhr }, breakdownDays),
+            PrayerBreakdownStat(PrayerName.ASR, activeLogs.count { it.asr }, breakdownDays),
+            PrayerBreakdownStat(PrayerName.MAGHRIB, activeLogs.count { it.maghrib }, breakdownDays),
+            PrayerBreakdownStat(PrayerName.ISHA, activeLogs.count { it.isha }, breakdownDays),
+        )
+
         PrayerTrackerUiState(
             settings = settings,
             todayIso = todayIso,
-            todayLog = logsMap[todayIso] ?: PrayerLogEntity(dateIso = todayIso),
+            selectedDateIso = selectedIso,
+            selectedDateFormatted = displayDateFmt.format(selectedDateObj),
+            selectedLog = logsByDate[selectedIso] ?: PrayerLogEntity(dateIso = selectedIso),
+            weekStrip = weekStrip,
+            monthGrid = monthGrid,
+            isCalendarExpanded = isExpanded,
+            showHistorySheet = showHistory,
             weekly = weekly,
+            overallPercent = overallPct,
             streakDays = streak,
-            weeklyCompletedCount = weeklyTotal,
-            weeklyPercent = weeklyPct,
+            longestStreakDays = longestStreak,
+            perfectDaysCount = perfectDays,
+            trackedDaysCount = trackedDays,
+            totalDoneCount = totalDone,
+            totalMissedCount = totalMissed,
+            prayerBreakdown = breakdown,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000L),
-        initialValue = PrayerTrackerUiState(todayIso = todayIso, todayLog = PrayerLogEntity(todayIso)),
+        initialValue = PrayerTrackerUiState(
+            todayIso = todayIso,
+            selectedDateIso = todayIso,
+            selectedLog = PrayerLogEntity(todayIso),
+        ),
     )
 
+    fun selectDate(dateIso: String) {
+        if (dateIso > todayIso) return
+        selectedDateIsoFlow.value = dateIso
+        anchorDateIsoFlow.value = dateIso
+    }
+
+    fun toggleCalendarExpanded() {
+        isExpandedFlow.value = !isExpandedFlow.value
+    }
+
+    fun prevCalendarPeriod() {
+        val anchor = runCatching { isoFormat.parse(anchorDateIsoFlow.value) }.getOrNull() ?: Date()
+        val cal = Calendar.getInstance().apply {
+            time = anchor
+            if (isExpandedFlow.value) {
+                add(Calendar.MONTH, -1)
+            } else {
+                add(Calendar.DAY_OF_YEAR, -7)
+            }
+        }
+        anchorDateIsoFlow.value = isoFormat.format(cal.time)
+    }
+
+    fun nextCalendarPeriod() {
+        val anchor = runCatching { isoFormat.parse(anchorDateIsoFlow.value) }.getOrNull() ?: Date()
+        val cal = Calendar.getInstance().apply {
+            time = anchor
+            if (isExpandedFlow.value) {
+                add(Calendar.MONTH, 1)
+            } else {
+                add(Calendar.DAY_OF_YEAR, 7)
+            }
+        }
+        val nextIso = isoFormat.format(cal.time)
+        anchorDateIsoFlow.value = if (nextIso > todayIso && !isExpandedFlow.value) todayIso else nextIso
+    }
+
+    fun setHistorySheetVisible(visible: Boolean) {
+        showHistoryFlow.value = visible
+    }
+
     fun togglePrayer(prayer: PrayerName) {
-        val current = uiState.value.todayLog
+        val current = uiState.value.selectedLog
+        val iso = uiState.value.selectedDateIso.ifBlank { todayIso }
+        if (iso > todayIso) return
         viewModelScope.launch {
-            toolsRepository.togglePrayerTracked(todayIso, prayer, current)
+            toolsRepository.togglePrayerTracked(iso, prayer, current)
+        }
+    }
+
+    fun markAllForSelectedDate() {
+        val iso = uiState.value.selectedDateIso.ifBlank { todayIso }
+        if (iso > todayIso) return
+        viewModelScope.launch {
+            toolsRepository.markAllPrayersForDate(iso)
         }
     }
 }
+

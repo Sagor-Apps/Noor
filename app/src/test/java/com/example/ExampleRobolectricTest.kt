@@ -78,12 +78,21 @@ class ExampleRobolectricTest {
         composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         composeRule.waitForIdle()
 
-        // Open Quran Memorizer from Home card and test Surah Studio
+        // Open Quran Memorizer from Home card and test Surah, Juz, Ayah tabs + Surah Studio
         composeRule.onNodeWithTag("home_memorizer_card").performScrollTo().performClick()
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("memorizer_surah_1").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.onNodeWithTag("memorizer_tab_JUZ").performClick()
+        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("memorizer_juz_1").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("memorizer_tab_AYAH").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("memorizer_tab_SURAH").performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("memorizer_surah_1").performScrollTo().performClick()
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
@@ -110,6 +119,14 @@ class ExampleRobolectricTest {
         composeRule.onNodeWithTag("tools_grid").performScrollToIndex(9)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("tool_card_tracker").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("tracker_list").performScrollToIndex(2)
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("tracker_prayer_FAJR").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("tracker_history_button").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("tracker_history_close").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("tracker_back_button").performClick()
         composeRule.waitForIdle()

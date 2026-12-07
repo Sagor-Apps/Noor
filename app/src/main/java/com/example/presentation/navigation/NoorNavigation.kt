@@ -6,6 +6,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -200,10 +202,30 @@ fun NoorAppRoot() {
                             navController = navController,
                             startDestination = HomeRoute,
                             enterTransition = {
-                                fadeIn(animationSpec = tween(220)) +
-                                    scaleIn(initialScale = 0.98f, animationSpec = tween(220))
+                                val targetIsTab = tabs.any { t -> targetState.destination.hasRoute(t.routeClass) }
+                                if (targetIsTab) {
+                                    fadeIn(animationSpec = tween(220)) +
+                                        scaleIn(initialScale = 0.985f, animationSpec = tween(220))
+                                } else {
+                                    slideInHorizontally(animationSpec = tween(260)) { it / 4 } +
+                                        fadeIn(animationSpec = tween(220))
+                                }
                             },
-                            exitTransition = { fadeOut(animationSpec = tween(180)) },
+                            exitTransition = {
+                                fadeOut(animationSpec = tween(180))
+                            },
+                            popEnterTransition = {
+                                fadeIn(animationSpec = tween(220))
+                            },
+                            popExitTransition = {
+                                val initialIsTab = tabs.any { t -> initialState.destination.hasRoute(t.routeClass) }
+                                if (initialIsTab) {
+                                    fadeOut(animationSpec = tween(180))
+                                } else {
+                                    slideOutHorizontally(animationSpec = tween(240)) { it / 4 } +
+                                        fadeOut(animationSpec = tween(180))
+                                }
+                            },
                         ) {
                             composable<HomeRoute> {
                                 HomeScreen(

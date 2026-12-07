@@ -21,6 +21,9 @@ interface QuranDao {
     @Query("SELECT * FROM ayahs WHERE juz_number = :juzNumber ORDER BY id ASC")
     fun observeAyahsByJuz(juzNumber: Int): Flow<List<AyahEntity>>
 
+    @Query("SELECT surah_number AS surahNumber, ayah_number AS ayahNumber, juz_number AS juzNumber FROM ayahs ORDER BY id ASC")
+    suspend fun getAyahJuzMappings(): List<AyahJuzMapping>
+
     @Query(
         """
         SELECT * FROM ayahs
@@ -52,6 +55,12 @@ data class JuzSummaryRow(
     val startSurah: Int,
     val startAyah: Int,
     val ayahCount: Int,
+)
+
+data class AyahJuzMapping(
+    val surahNumber: Int,
+    val ayahNumber: Int,
+    val juzNumber: Int,
 )
 
 @Dao
