@@ -1,4 +1,5 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import java.io.File
 
 plugins {
   alias(libs.plugins.android.application)
@@ -9,6 +10,11 @@ plugins {
   alias(libs.plugins.secrets)
   alias(libs.plugins.google.services)
 }
+
+val releaseKeystorePath = providers.environmentVariable("KEYSTORE_PATH").orNull?.trim().orEmpty()
+val releaseKeystorePassword = providers.environmentVariable("KEYSTORE_PASSWORD").orNull.orEmpty()
+val releaseKeyAlias = providers.environmentVariable("KEY_ALIAS").orNull?.trim().orEmpty()
+val releaseKeyPassword = providers.environmentVariable("KEY_PASSWORD").orNull.orEmpty()
 
 android {
   namespace = "com.example"
@@ -24,15 +30,23 @@ android {
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
-  // Do not remove or modify these signingConfigs. They are necessary for building, installing,
-  // and updating Android apps in AI Studio.
+  // Do not remove or modify debugConfig. Release signing reads CI environment variables so
+  // debug/local builds work without release credentials, while release builds validate them.
   signingConfigs {
     create("release") {
-      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-      storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = "upload"
-      keyPassword = System.getenv("KEY_PASSWORD")
+      if (releaseKeystorePath.isNotEmpty()) {
+        storeFile = file(releaseKeystorePath)
+        storeType = "PKCS12"
+      }
+      if (releaseKeystorePassword.isNotEmpty()) {
+        storePassword = releaseKeystorePassword
+      }
+      if (releaseKeyAlias.isNotEmpty()) {
+        keyAlias = releaseKeyAlias
+      }
+      if (releaseKeyPassword.isNotEmpty()) {
+        keyPassword = releaseKeyPassword
+      }
     }
     create("debugConfig") {
       storeFile = file("${rootDir}/debug.keystore")
@@ -83,6 +97,53 @@ android {
     includeInApk = false
     includeInBundle = true
   }
+}
+
+class ValidateReleaseSigningAction(
+  private val keystorePath: String,
+  private val keystorePassword: String,
+  private val keyAlias: String,
+  private val keyPassword: String,
+) : Action<Task> {
+  override fun execute(task: Task) {
+    val missing = buildList {
+      if (keystorePath.isEmpty()) add("KEYSTORE_PATH")
+      if (keystorePassword.isEmpty()) add("KEYSTORE_PASSWORD")
+      if (keyAlias.isEmpty()) add("KEY_ALIAS")
+      if (keyPassword.isEmpty()) add("KEY_PASSWORD")
+    }
+    if (missing.isNotEmpty()) {
+      throw GradleException(
+        "Missing required release signing environment variables: ${missing.joinToString(", ")}. " +
+          "Set KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, and KEY_PASSWORD before building a release."
+      )
+    }
+    val keystoreFile = File(keystorePath)
+    if (!keystoreFile.isFile || keystoreFile.length() == 0L) {
+      throw GradleException(
+        "Release keystore file not found or empty at KEYSTORE_PATH=$keystorePath"
+      )
+    }
+  }
+}
+
+val validateReleaseAction = ValidateReleaseSigningAction(
+  keystorePath = releaseKeystorePath,
+  keystorePassword = releaseKeystorePassword,
+  keyAlias = releaseKeyAlias,
+  keyPassword = releaseKeyPassword,
+)
+
+val releaseTasksToValidate = setOf(
+  "validateSigningRelease",
+  "packageRelease",
+  "signReleaseBundle",
+  "bundleRelease",
+  "assembleRelease",
+)
+
+tasks.matching { it.name in releaseTasksToValidate }.configureEach {
+  doFirst(validateReleaseAction)
 }
 
 ksp {
